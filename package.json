@@ -9,7 +9,9 @@
     "preview": "vite preview --port 4326"
   },
   "dependencies": {
+    "@fontsource-variable/fraunces": "^6.0.3",
     "@fontsource-variable/jost": "^6.0.1",
+    "@fontsource-variable/manrope": "^6.0.0",
     "@fontsource/cormorant-garamond": "^6.0.2",
     "lucide-react": "^0.544.0",
     "react": "^19.1.1",
