@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, ArrowUpRight, Clock, Flower2, Instagram, Leaf, Mail, MapPin, Menu, MessageCircle, PackageCheck, Phone, Plane, Snowflake, Sprout, X } from 'lucide-react'
 
 const PHONE = '8971418182'
@@ -124,30 +124,9 @@ export default function App() {
   )
 }
 
-function Home({ go, scrollY }: { go: (p: Page) => void; scrollY: number }) {
+function Home({ go }: { go: (p: Page) => void; scrollY: number }) {
   return (<main>
-    {/* Hero */}
-    <section className="relative flex min-h-[100svh] items-end overflow-hidden bg-forest text-white">
-      <img src="/img/hero-roses.webp" alt="Fresh red Dutch roses" className="absolute inset-0 h-full w-full object-cover"
-        style={{ transform: `translateY(${Math.min(scrollY * 0.25, 180)}px) scale(1.08)` }} />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#071f13] via-[#071f13]/45 to-black/25" />
-      <div className="relative mx-auto w-full max-w-7xl px-4 pb-16 pt-44 sm:px-6 lg:pb-20">
-        <p className="rise flex items-center gap-2 font-bold uppercase tracking-[0.22em] text-amber"><span className="h-px w-10 bg-amber" /> Bengaluru · Karnataka · India</p>
-        <h1 className="rise rise-1 font-display mt-5 max-w-4xl text-[44px] font-semibold leading-[1.02] sm:text-6xl lg:text-[84px]">
-          Fresh cut flowers,<br /><span className="italic text-amber">flown from the Deccan.</span>
-        </h1>
-        <p className="rise rise-2 mt-6 max-w-2xl text-lg leading-relaxed text-white/85">
-          Export-grade Dutch roses, lotus, jasmine and seasonal blooms — harvested fresh, graded, pre-cooled and packed for air shipment to the Gulf, Singapore, Malaysia and beyond.
-        </p>
-        <div className="rise rise-3 mt-9 flex flex-wrap gap-3">
-          <a href={ENQUIRY} target="_blank" rel="noreferrer" className="flex min-h-12 items-center gap-2 rounded-full bg-amber px-7 font-bold text-forest transition hover:brightness-105">Send export enquiry <ArrowRight size={18} /></a>
-          <button onClick={() => go('Flowers')} className="flex min-h-12 items-center gap-2 rounded-full border border-white/50 px-7 font-bold text-white backdrop-blur transition hover:bg-white/10">See our flowers</button>
-        </div>
-        <div className="mt-12 flex flex-wrap gap-2">
-          {markets.map(m => <span key={m} className="rounded-full border border-white/25 bg-black/25 px-4 py-2 text-sm font-semibold backdrop-blur">{m}</span>)}
-        </div>
-      </div>
-    </section>
+    <CinematicHero go={go} />
 
     {/* Marquee */}
     <div className="overflow-hidden bg-brand py-3 text-white" aria-hidden="true">
@@ -208,6 +187,125 @@ function Home({ go, scrollY }: { go: (p: Page) => void; scrollY: number }) {
 
     <CtaBand />
   </main>)
+}
+
+
+// MotionSites cinematic-scroll (MIT) — Emberbun burger-stack adapted to roses:
+// bloom opens into labelled layers, then closes into the export bouquet.
+function CinematicHero({ go }: { go: (p: Page) => void }) {
+  const ref = useRef<HTMLElement>(null)
+  const [p, setP] = useState(0)
+  const [reduced] = useState(() => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches)
+  useEffect(() => {
+    if (reduced) return
+    let raf = 0, cur = 0
+    const loop = () => {
+      const el = ref.current
+      if (el) {
+        const r = el.getBoundingClientRect()
+        const total = el.offsetHeight - innerHeight
+        const target = Math.min(1, Math.max(0, -r.top / Math.max(total, 1)))
+        cur += (target - cur) * 0.09
+        if (Math.abs(target - cur) < 0.0005) cur = target
+        setP(cur)
+      }
+      raf = requestAnimationFrame(loop)
+    }
+    raf = requestAnimationFrame(loop)
+    return () => cancelAnimationFrame(raf)
+  }, [reduced])
+  const seg = (a: number, b: number) => Math.min(1, Math.max(0, (p - a) / (b - a)))
+  const ease = (t: number) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
+  const open = ease(seg(0.18, 0.45))       // bloom opens / layers apart
+  const close = ease(seg(0.68, 0.92))      // layers close into bouquet
+  const labels = [
+    { t: 'Harvested fresh', x: -1, y: -0.28 }, { t: 'Pre-cooled in water', x: 1, y: -0.38 },
+    { t: 'Sorted by stem length', x: -1, y: 0.05 }, { t: 'Sleeved & export-boxed', x: 1, y: 0.32 },
+  ]
+  if (reduced) return (
+    <section className="relative flex min-h-[100svh] items-end overflow-hidden bg-forest text-white">
+      <img src="/img/hero-roses.webp" alt="Fresh red Dutch roses" className="absolute inset-0 h-full w-full object-cover" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#071f13] via-[#071f13]/45 to-black/25" />
+      <div className="relative mx-auto w-full max-w-7xl px-4 pb-16 pt-44 sm:px-6">
+        <h1 className="font-display max-w-4xl text-[44px] font-semibold leading-[1.02] sm:text-6xl">Fresh cut flowers, <span className="italic text-amber">flown from the Deccan.</span></h1>
+        <a href={ENQUIRY} target="_blank" rel="noreferrer" className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-amber px-7 font-bold text-forest">Send export enquiry <ArrowRight size={18} /></a>
+      </div>
+    </section>
+  )
+  return (
+    <section ref={ref} className="relative bg-[#071f13] text-white" style={{ height: '440svh' }} aria-label="Deccan Flora Exports">
+      <div className="sticky top-0 h-[100svh] overflow-hidden">
+        {/* Scene 1: full-bleed roses, shrinks as bloom opens */}
+        <img src="/img/hero-roses.webp" alt="Fresh red Dutch roses" className="absolute inset-0 h-full w-full object-cover"
+          style={{ transform: `scale(${1.12 - open * 0.35 + close * 0.1})`, opacity: 1 - close, filter: `brightness(${0.75 - open * 0.25})` }} />
+        {/* Scene 3: bouquet closes in */}
+        <img src="/img/bouquet.webp" alt="Fresh rose bouquet packed for export" className="absolute inset-0 h-full w-full object-cover"
+          style={{ opacity: close, transform: `scale(${1.25 - close * 0.25})`, filter: 'brightness(0.72)' }} />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#071f13] via-transparent to-black/35" />
+        {/* Petal layers opening */}
+        <div className="absolute left-1/2 top-[54%]" style={{ transform:'translate(-62%,-58%)', opacity: open * (1 - close), width: 'min(58vw,430px)', aspectRatio: '1' }} aria-hidden="true">
+          {[0, 60, 120, 180, 240, 300].map((deg, i) => (
+            <div key={deg} className="absolute left-1/2 top-1/2 origin-bottom rounded-[100%_0_100%_0]"
+              style={{
+                width: '46%', height: '46%',
+                background: `linear-gradient(135deg, ${i % 2 ? '#e11d48' : '#be123c'}, #881337)`,
+                transform: `translate(-50%,-100%) rotate(${deg + open * 28}deg) translateY(${-open * 46}px) scale(${0.55 + open * 0.55})`,
+                opacity: 0.88, boxShadow: '0 24px 60px rgba(0,0,0,.45)',
+              }} />
+          ))}
+          <img src="/img/roses-close.webp" alt="" className="absolute left-1/2 top-1/2 aspect-square w-[46%] -translate-x-1/2 -translate-y-1/2 rounded-full object-cover ring-4 ring-cream/70"
+            style={{ transform: `translate(-50%,-50%) scale(${0.8 + open * 0.25})` }} />
+        </div>
+        {/* Layer labels with leader lines */}
+        {labels.map((l, i) => {
+          const li = ease(seg(0.34 + i * 0.03, 0.46 + i * 0.03)) * (1 - close)
+          return (
+            <div key={l.t} className="absolute top-1/2 hidden items-center gap-3 sm:flex"
+              style={{
+                [l.x < 0 ? 'right' : 'left']: '54%', opacity: li,
+                transform: `translateY(calc(-50% + ${l.y * 46}svh)) translateX(${l.x * (1 - li) * 40}px)`,
+                flexDirection: l.x < 0 ? 'row-reverse' : 'row',
+              } as React.CSSProperties}>
+              <span className="h-px bg-cream/80" style={{ width: `${li * 72}px` }} />
+              <span className="whitespace-nowrap rounded-full bg-black/45 px-4 py-2 text-sm font-bold uppercase tracking-wider backdrop-blur">{l.t}</span>
+            </div>
+          )
+        })}
+        {/* Copy scene 1 */}
+        <div className="absolute inset-x-0 bottom-0" style={{ opacity: 1 - ease(seg(0.1, 0.3)), transform: `translateY(${-seg(0, 0.3) * 60}px)`, pointerEvents: p < 0.25 ? 'auto' : 'none' }}>
+          <div className="mx-auto w-full max-w-7xl px-4 pb-16 pt-44 sm:px-6 lg:pb-20">
+            <p className="flex items-center gap-2 font-bold uppercase tracking-[0.22em] text-amber"><span className="h-px w-10 bg-amber" /> Bengaluru · Karnataka · India</p>
+            <h1 className="font-display mt-5 max-w-4xl text-[44px] font-semibold leading-[1.02] sm:text-6xl lg:text-[84px]">Fresh cut flowers,<br /><span className="italic text-amber">flown from the Deccan.</span></h1>
+            <p className="mt-5 max-w-xl text-lg text-white/85">Scroll — watch the bloom open.</p>
+          </div>
+        </div>
+        {/* Copy scene 2 */}
+        <div className="absolute inset-x-0 top-32 text-center sm:top-36" style={{ opacity: ease(seg(0.3, 0.45)) * (1 - close) }}>
+          <p className="font-bold uppercase tracking-[0.22em] text-amber">The cold chain</p>
+          <h2 className="font-display mt-3 px-4 text-4xl font-semibold sm:text-6xl">Freshness in <span className="italic text-amber">every layer.</span></h2>
+          <div className="mt-6 flex flex-wrap justify-center gap-2 px-4 sm:hidden">
+            {labels.map(l => <span key={l.t} className="rounded-full bg-black/45 px-3 py-1.5 text-xs font-bold uppercase tracking-wide backdrop-blur">{l.t}</span>)}
+          </div>
+        </div>
+        {/* Copy scene 3 */}
+        <div className="absolute inset-x-0 bottom-0" style={{ opacity: close, transform: `translateY(${(1 - close) * 50}px)`, pointerEvents: p > 0.8 ? 'auto' : 'none' }}>
+          <div className="mx-auto w-full max-w-7xl px-4 pb-16 sm:px-6 lg:pb-20">
+            <h2 className="font-display max-w-3xl text-[40px] font-semibold leading-[1.03] sm:text-6xl">Dutch roses, lotus, jasmine <span className="italic text-amber">&amp; seasonal blooms.</span></h2>
+            <p className="mt-5 max-w-2xl text-lg text-white/85">Harvested fresh, graded, pre-cooled and packed for air shipment.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={ENQUIRY} target="_blank" rel="noreferrer" className="flex min-h-12 items-center gap-2 rounded-full bg-amber px-7 font-bold text-forest hover:brightness-105">Send export enquiry <ArrowRight size={18} /></a>
+              <button onClick={() => go('Flowers')} className="flex min-h-12 items-center gap-2 rounded-full border border-white/50 px-7 font-bold backdrop-blur hover:bg-white/10">See our flowers</button>
+            </div>
+            <div className="mt-8 flex flex-wrap gap-2">{markets.map(m => <span key={m} className="rounded-full border border-white/25 bg-black/25 px-4 py-2 text-sm font-semibold backdrop-blur">{m}</span>)}</div>
+          </div>
+        </div>
+        {/* Progress dashes */}
+        <div className="absolute bottom-5 left-1/2 flex -translate-x-1/2 gap-3" aria-hidden="true">
+          {[0, 1, 2].map(i => <span key={i} className="h-[3px] w-11 rounded-full transition-colors" style={{ background: (p < 0.33 ? 0 : p < 0.7 ? 1 : 2) === i ? '#f5a623' : 'rgba(250,246,238,.45)' }} />)}
+        </div>
+      </div>
+    </section>
+  )
 }
 
 function FlowerCard({ f, i }: { f: typeof flowers[number]; i: number }) {
