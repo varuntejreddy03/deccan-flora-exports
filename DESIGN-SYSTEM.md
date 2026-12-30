@@ -1,7 +1,8 @@
 # Deccan Flora Exports — Design System
-Research: prompt-libraries first; flower-exporter B2B references (variety catalogue, cold-chain/process, quote enquiry, markets). Cinematic-scroll considered — no client film/clips, so coded parallax hero instead, content never hidden.
-Palette from client DFX logo: deep green #0C2E1D, logo green #39B54A, cream #FAF6EE, orange #F5A623 (logo text), rose red from photography.
-Type: Fraunces (display serif) + Manrope (body). Buttons: pill, green primary / orange WhatsApp, 48px.
+Research: prompt-libraries first; luxury floral references (Lewis Miller Design — high-contrast serif wordmark, muted palette, photo owns scale; Studio Mondine — cream canvas, roman serif, small uppercase sans; Emily Thompson — photograph owns scale, quiet UI). Cinematic-scroll version rejected by Varun 2026-12-30 ("worst colours and font") — scrapped, no gimmick scroll.
+Palette refined from DFX logo green/orange: ivory #F7F2E9 canvas, deep forest #14291D, leaf #33523F, sage #5F7355, muted gold #B9862F (refined logo orange), rose #8E2434 sparing accent from photography. Flowers carry the colour; UI stays quiet.
+Type: Cormorant Garamond (elegant high-contrast serif, italic accents) + Jost (geometric sans, uppercase tracked labels).
+Hero: editorial split — ivory text panel, arch-cropped rose photograph, market list on hairline. Buttons: forest pill primary, outline secondary, 48px.
 Pages: Home / Flowers / Process / Export / Contact. WhatsApp +91 89714 18182 enquiry with prefilled flower/market/quantity.
 Images: licensed Unsplash/Pexels illustrative, visually verified; lotus/jasmine text-led until client photos. No invented stats/prices/testimonials.
 Credit: WebMark only.
