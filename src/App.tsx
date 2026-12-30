@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight, ArrowUpRight, BadgeCheck, Clock, Flower2, Instagram, Leaf, Mail, MapPin, Menu, MessageCircle, PackageCheck, Phone, Plane, Ruler, Snowflake, Sprout, X } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, BadgeCheck, Clock, Flower2, Instagram, Leaf, Mail, MapPin, Menu, MessageCircle, PackageCheck, Phone, Plane, Ruler, Snowflake, Sprout, X, ChevronUp } from 'lucide-react'
 
 const PHONE = '8971418182'
 const WA = (msg: string) => `https://wa.me/91${PHONE}?text=${encodeURIComponent(msg)}`
@@ -9,17 +9,17 @@ type Page = typeof pages[number]
 
 const flowers = [
   { name: 'Dutch Roses', img: '/img/roses-close.webp', note: 'Export-grade roses from the Deccan region, sorted by stem length and bundled in sleeves.', tag: 'Cut flowers', points: ['Sorted by stem length', 'Bundled in sleeves', 'Export-box packed'] },
-  { name: 'Lotus', img: '', note: 'Fresh lotus, harvested and packed for air shipment. Ask us for current availability.', tag: 'Fresh blooms', points: ['Harvested fresh', 'Packed cold', 'Availability on enquiry'] },
-  { name: 'Jasmine', img: '', note: 'Fragrant jasmine, handled cold from harvest so it reaches your market fresh.', tag: 'Fresh blooms', points: ['Handled cold', 'Fresh from harvest', 'Air-shipment ready'] },
+  { name: 'Lotus', img: '/img/lotus.webp', note: 'Fresh lotus, harvested and packed for air shipment. Ask us for current availability.', tag: 'Fresh blooms', points: ['Harvested fresh', 'Packed cold', 'Availability on enquiry'] },
+  { name: 'Jasmine', img: '/img/jasmine.webp', note: 'Fragrant jasmine, handled cold from harvest so it reaches your market fresh.', tag: 'Fresh blooms', points: ['Handled cold', 'Fresh from harvest', 'Air-shipment ready'] },
   { name: 'Seasonal Blooms', img: '/img/seasonal.webp', note: 'Seasonal flowers as they come into harvest in Karnataka. Tell us your market and dates.', tag: 'Seasonal', points: ['As harvest comes', 'Karnataka grown', 'Dates on enquiry'] },
 ]
 const steps = [
-  { icon: Sprout, title: 'Harvest in greenhouse', text: 'Blooms are harvested fresh in the greenhouse at the right cut stage for travel.' },
-  { icon: Snowflake, title: 'Pre-cooling in water', text: 'Stems go straight into pre-cooling water. The cold chain starts here and does not break.' },
-  { icon: Ruler, title: 'Sorting by stem length', text: 'Every stem is sorted and graded by length, so bundles arrive uniform.' },
-  { icon: Leaf, title: 'Deleafing', text: 'Leaves are removed cleanly before bundling, ready for the buyer’s floor.' },
-  { icon: PackageCheck, title: 'Bundling & export packing', text: 'Bundled in sleeves, then packed in corrugated export boxes labelled with stem count and weight.' },
-  { icon: Plane, title: 'Air shipment', text: 'Packed for air shipment to Gulf, Singapore, Malaysia and other international markets.' },
+  { img: '/img/greenhouse.webp', icon: Sprout, title: 'Harvest in greenhouse', text: 'Blooms are harvested fresh in the greenhouse at the right cut stage for travel.' },
+  { img: '/img/white-bloom.webp', icon: Snowflake, title: 'Pre-cooling in water', text: 'Stems go straight into pre-cooling water. The cold chain starts here and does not break.' },
+  { img: '/img/single-rose.webp', icon: Ruler, title: 'Sorting by stem length', text: 'Every stem is sorted and graded by length, so bundles arrive uniform.' },
+  { img: '/img/packing.webp', icon: Leaf, title: 'Deleafing', text: 'Leaves are removed cleanly before bundling, ready for the buyer’s floor.' },
+  { img: '/img/rose-handling.webp', icon: PackageCheck, title: 'Bundling & export packing', text: 'Bundled in sleeves, then packed in corrugated export boxes labelled with stem count and weight.' },
+  { img: '/img/air-shipment.webp', icon: Plane, title: 'Air shipment', text: 'Packed for air shipment to Gulf, Singapore, Malaysia and other international markets.' },
 ]
 const markets = ['Gulf', 'Singapore', 'Malaysia', 'International markets']
 const why = [
@@ -38,10 +38,18 @@ const faqs = [
   { q: 'When can I reach you?', a: '9 AM – 7 PM, and we are available on Saturday and Sunday as well.' },
 ]
 
+const gallery = [
+  ['/img/hero-roses.webp','Dutch roses'],['/img/lotus.webp','Lotus'],['/img/pink-roses.webp','Pink roses'],
+  ['/img/jasmine.webp','Jasmine'],['/img/greenhouse.webp','Greenhouse rows'],['/img/red-rose.webp','Red rose'],
+  ['/img/packing.webp','Deleafing & packing'],['/img/seasonal-yellow.webp','Seasonal blooms'],['/img/lotus-bud.webp','Lotus bud'],
+  ['/img/cream-roses.webp','Cream roses'],['/img/rose-handling.webp','Rose handling'],['/img/jasmine-close.webp','Jasmine close-up'],
+  ['/img/peach-bouquet.webp','Rose bouquet'],['/img/garden-roses.webp','Rose garden'],['/img/air-shipment.webp','Air shipment'],
+] as const
+
 function useReveal(dep: unknown) {
   useEffect(() => {
-    const els = document.querySelectorAll('.reveal,.reveal-l,.reveal-r')
-    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { threshold: 0.1 })
+    const els = document.querySelectorAll('.reveal,.reveal-l,.reveal-r,.reveal-scale,.img-reveal')
+    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { threshold: 0.08, rootMargin: '0px 0px -40px 0px' })
     els.forEach(el => io.observe(el)); return () => io.disconnect()
   }, [dep])
 }
@@ -58,9 +66,10 @@ export default function App() {
   })
   const [menu, setMenu] = useState(false)
   const [scrollY, setScrollY] = useState(0)
+  const [progress, setProgress] = useState(0)
   useReveal(page)
   useEffect(() => {
-    const on = () => setScrollY(window.scrollY)
+    const on = () => { setScrollY(window.scrollY); const h = document.documentElement; setProgress(h.scrollHeight > h.clientHeight ? window.scrollY / (h.scrollHeight - h.clientHeight) : 0) }
     addEventListener('scroll', on, { passive: true }); return () => removeEventListener('scroll', on)
   }, [])
   const go = (p: Page) => { setPage(p); setMenu(false); history.pushState(null, '', p === 'Home' ? '/' : '/' + p.toLowerCase()); window.scrollTo({ top: 0 }) }
@@ -69,34 +78,36 @@ export default function App() {
     <div className="min-h-screen">
       {/* announcement strip — Morphera pattern */}
       <div className="fixed inset-x-0 top-0 z-50">
-        <div className="bg-deep text-cream">
+        <div className={`overflow-hidden bg-deep text-cream transition-all duration-500 ${scrollY > 80 ? 'max-h-0 opacity-0' : 'max-h-12 opacity-100'}`}>
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 text-[11.5px] font-semibold sm:px-6 sm:text-[12.5px]">
             <span className="flex min-w-0 items-center gap-2"><MapPin size={13} className="shrink-0 text-goldbg" /> <span className="truncate">Kundalahalli Gate, Bengaluru</span></span>
             <span className="hidden items-center gap-2 md:flex"><Clock size={13} className="text-goldbg" /> Open 9 AM – 7 PM · Sat &amp; Sun available</span>
             <a href={`tel:+91${PHONE}`} className="flex shrink-0 items-center gap-2 whitespace-nowrap font-bold text-goldbg"><Phone size={13} /> +91 {PHONE}</a>
           </div>
         </div>
-        <header className="border-b hairline bg-cream/90 backdrop-blur-md">
+        <header className={`relative border-b hairline backdrop-blur-md transition-all duration-500 ${scrollY > 80 ? 'bg-cream/95 shadow-[0_16px_40px_-20px_rgba(13,47,26,0.45)]' : 'bg-cream/90'}`}>
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
             <button onClick={() => go('Home')} aria-label="Deccan Flora Exports home" className="flex min-h-11 shrink-0 items-center">
-              <img src="/img/logo.png" alt="DFX — Deccan Flora Exports" className="h-9 w-auto sm:h-12" />
+              <img src="/img/logo.png" alt="DFX — Deccan Flora Exports" className={`w-auto transition-all duration-500 ${scrollY > 80 ? 'h-8 sm:h-10' : 'h-9 sm:h-12'}`} />
             </button>
-            <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
+            <nav className="hidden items-center gap-1.5 rounded-full border hairline bg-milk/70 p-1.5 lg:flex" aria-label="Main">
               {pages.map(p => (
-                <button key={p} onClick={() => go(p)} className={`nav-link min-h-11 text-[13px] font-bold uppercase tracking-[0.16em] ${page === p ? 'active text-deep' : 'text-ink/55 hover:text-deep'}`}>{p}</button>
+                <button key={p} onClick={() => go(p)} className={`nav-link min-h-11 rounded-full px-4 text-[13px] font-bold uppercase tracking-[0.16em] transition ${page === p ? 'active bg-deep text-goldbg shadow-lg' : 'text-ink/55 hover:bg-sand hover:text-deep'}`}>{p}</button>
               ))}
             </nav>
             <div className="flex items-center gap-2">
               <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-gold hidden min-h-11 px-6 md:inline-flex"><MessageCircle size={17} /> Export enquiry</a>
+              <a href={`tel:+91${PHONE}`} aria-label="Call Deccan Flora Exports" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border hairline bg-milk text-deep md:hidden"><Phone size={19} /></a>
               <button onClick={() => setMenu(!menu)} aria-label="Menu" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-deep text-cream lg:hidden">{menu ? <X /> : <Menu />}</button>
             </div>
           </div>
           {menu && (
-            <nav className="mx-4 mb-3 rounded-3xl bg-deep p-2 shadow-2xl lg:hidden" aria-label="Mobile">
+            <nav className="menu-in mx-4 mb-3 overflow-hidden rounded-3xl bg-deep p-2 shadow-2xl lg:hidden" aria-label="Mobile">
               {pages.map(p => <button key={p} onClick={() => go(p)} className={`block min-h-12 w-full rounded-2xl px-4 text-left font-display text-xl ${page === p ? 'bg-goldbg text-deep' : 'text-cream'}`}>{p}</button>)}
               <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-wa mt-2 w-full"><MessageCircle size={18} /> WhatsApp enquiry</a>
             </nav>
           )}
+          <span aria-hidden="true" className="absolute bottom-0 left-0 h-[3px] bg-gradient-to-r from-leafbright to-goldbg transition-[width] duration-150" style={{ width: `${progress * 100}%` }} />
         </header>
       </div>
 
@@ -135,6 +146,7 @@ export default function App() {
         </div>
       </footer>
 
+      {scrollY > 600 && <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Back to top" className="menu-in fixed bottom-4 left-4 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-deep text-goldbg shadow-2xl transition hover:-translate-y-1 sm:bottom-5 sm:left-5"><ChevronUp size={24} /></button>}
       <a href={ENQUIRY} target="_blank" rel="noreferrer" aria-label="WhatsApp enquiry"
         className="floaty fixed bottom-4 right-4 z-50 flex h-14 w-14 sm:bottom-5 sm:right-5 items-center justify-center rounded-full bg-[#25d366] text-white shadow-2xl transition hover:scale-110">
         <MessageCircle size={27} />
@@ -206,8 +218,8 @@ function Home({ go, scrollY }: { go: (p: Page) => void; scrollY: number }) {
         </div>
         <div className="reveal-r relative">
           <div className="grid grid-cols-2 gap-4">
-            <div className="img-zoom overflow-hidden rounded-t-[999px] rounded-b-[24px] shadow-xl"><img src="/img/pink-roses.webp" alt="Pink roses" className="h-80 w-full object-cover sm:h-[26rem]" loading="lazy" /></div>
-            <div className="img-zoom mt-12 overflow-hidden rounded-[24px] shadow-xl"><img src="/img/bouquet.webp" alt="Fresh rose bouquet" className="h-80 w-full object-cover sm:h-[26rem]" loading="lazy" /></div>
+            <div className="img-zoom overflow-hidden rounded-t-[999px] rounded-b-[24px] shadow-xl"><img src="/img/greenhouse.webp" alt="Greenhouse rows of flowers" className="h-80 w-full object-cover sm:h-[26rem]" loading="lazy" /></div>
+            <div className="img-zoom mt-12 overflow-hidden rounded-[24px] shadow-xl"><img src="/img/lotus.webp" alt="Pink lotus flower" className="h-80 w-full object-cover sm:h-[26rem]" loading="lazy" /></div>
           </div>
           <div className="floaty absolute -bottom-5 left-1/2 w-max max-w-[92vw] -translate-x-1/2 rounded-full bg-deep px-6 py-3 text-center font-display text-base text-cream shadow-2xl sm:text-lg">
             Dutch roses · Lotus · Jasmine · Seasonal
@@ -239,6 +251,25 @@ function Home({ go, scrollY }: { go: (p: Page) => void; scrollY: number }) {
         </div>
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {steps.map((s, i) => <StepCard key={s.title} s={s} i={i} />)}
+        </div>
+      </div>
+    </section>
+
+    {/* JOURNEY IN PICTURES */}
+    <section className="relative overflow-hidden pb-20 lg:pb-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="reveal flex flex-wrap items-end justify-between gap-4">
+          <div><Kicker>Harvest to airport</Kicker>
+            <h2 className="font-display mt-3 text-4xl text-deep sm:text-5xl">The journey, <span className="text-goldbright">in pictures.</span></h2></div>
+          <button onClick={() => go('Process')} className="flex min-h-11 items-center gap-1 font-bold text-leaf hover:text-deep">See the process <ArrowUpRight size={18} /></button>
+        </div>
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          {[['/img/greenhouse-2.webp','01 · Greenhouse harvest'],['/img/packing.webp','02 · Deleafing & packing'],['/img/rose-handling.webp','03 · Bundling roses'],['/img/air-shipment.webp','04 · Air shipment']].map(([src,label],i) => (
+            <figure key={label} className={`img-reveal img-zoom group relative overflow-hidden shadow-lg ${i % 2 ? 'mt-6 rounded-[24px] sm:mt-10' : 'rounded-t-[999px] rounded-b-[24px]'}`} style={{ transitionDelay: `${i * 90}ms` }}>
+              <img src={src} alt={label} loading="lazy" className="h-64 w-full object-cover transition duration-700 group-hover:scale-110 sm:h-80" />
+              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-deep/90 to-transparent px-4 pb-4 pt-12 font-display text-base text-cream sm:text-lg">{label}</figcaption>
+            </figure>
+          ))}
         </div>
       </div>
     </section>
@@ -275,13 +306,15 @@ function Home({ go, scrollY }: { go: (p: Page) => void; scrollY: number }) {
         <Kicker>From the Deccan</Kicker>
         <h2 className="font-display mt-3 text-4xl text-deep sm:text-5xl">Colour that <span className="text-goldbright">travels well.</span></h2>
       </div>
-      <div className="mt-10 flex gap-4 overflow-x-auto px-4 pb-4 sm:px-6 [scrollbar-width:none]">
-        {['/img/hero-roses.webp', '/img/pink-roses.webp', '/img/roses-close.webp', '/img/bouquet.webp', '/img/seasonal.webp', '/img/seasonal-2.webp', '/img/white-bloom.webp'].map((src, i) => (
-          <div key={src} className={`img-zoom reveal shrink-0 overflow-hidden shadow-lg ${i % 2 ? 'mt-8 rounded-[24px]' : 'rounded-t-[999px] rounded-b-[24px]'}`} style={{ transitionDelay: `${i * 60}ms` }}>
-            <img src={src} alt="Fresh export flowers" loading="lazy" className="h-72 w-56 object-cover sm:h-80 sm:w-64" />
-          </div>
+      <div className="gallery-scroll mt-10 flex snap-x gap-4 overflow-x-auto px-4 pb-4 sm:px-6 [scrollbar-width:none]">
+        {gallery.map(([src, label], i) => (
+          <figure key={src} className={`img-zoom reveal group relative shrink-0 snap-start overflow-hidden shadow-lg ${i % 2 ? 'mt-8 rounded-[24px]' : 'rounded-t-[999px] rounded-b-[24px]'}`} style={{ transitionDelay: `${(i % 5) * 60}ms` }}>
+            <img src={src} alt={label} loading="lazy" className="h-72 w-56 object-cover transition duration-700 group-hover:scale-110 sm:h-80 sm:w-64" />
+            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-deep/90 to-transparent px-4 pb-4 pt-12 font-display text-lg text-cream">{label}</figcaption>
+          </figure>
         ))}
       </div>
+      <p className="mx-auto mt-2 max-w-7xl px-4 text-sm font-bold uppercase tracking-[0.18em] text-ink/45 sm:px-6">Scroll sideways →</p>
     </section>
 
     {/* FAQ */}
@@ -309,8 +342,12 @@ function Home({ go, scrollY }: { go: (p: Page) => void; scrollY: number }) {
 function StepCard({ s, i }: { s: typeof steps[number]; i: number }) {
   return (
     <div className="reveal card-lift group relative overflow-hidden rounded-[28px] border hairline bg-milk p-7 shadow-sm" style={{ transitionDelay: `${i * 70}ms` }}>
-      <div className="ghost-num font-display absolute -right-4 -top-7 text-[104px] leading-none">0{i + 1}</div>
-      <span className="relative flex h-16 w-16 items-center justify-center rounded-3xl bg-deep text-goldbg"><s.icon size={30} /></span>
+      <div className="img-zoom relative -mx-7 -mt-7 mb-6 h-44 overflow-hidden">
+        <img src={s.img} alt={s.title} loading="lazy" className="h-full w-full object-cover" style={{ objectPosition: i === 2 ? '50% 18%' : '50% 50%' }} />
+        <span className="absolute inset-0 bg-gradient-to-t from-deep/55 to-transparent" />
+        <span className="font-display absolute bottom-3 right-5 text-5xl text-cream/90">0{i + 1}</span>
+      </div>
+      <span className="relative -mt-14 flex h-16 w-16 items-center justify-center rounded-3xl bg-deep text-goldbg shadow-xl ring-4 ring-milk"><s.icon size={30} /></span>
       <h3 className="font-display relative mt-6 text-[28px] text-deep">{s.title}</h3>
       <p className="relative mt-2 leading-relaxed text-ink/70">{s.text}</p>
       <span className="relative mt-5 block h-[3px] w-14 rounded-full bg-gold transition-all duration-500 group-hover:w-full" />
@@ -365,10 +402,18 @@ function PageHero({ kicker, title, sub, img }: { kicker: string; title: string; 
 
 function Flowers() {
   return (<main>
-    <PageHero kicker="Our flowers" title="Export-grade blooms from Karnataka" sub="Dutch roses, lotus, jasmine and seasonal flowers — harvested fresh and packed cold for air shipment. Prices and availability on enquiry." img="/img/seasonal-2.webp" />
+    <PageHero kicker="Our flowers" title="Export-grade blooms from Karnataka" sub="Dutch roses, lotus, jasmine and seasonal flowers — harvested fresh and packed cold for air shipment. Prices and availability on enquiry." img="/img/lotus-bud.webp" />
     <section className="relative overflow-hidden py-16 lg:py-24">
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{flowers.map((f, i) => <FlowerCard key={f.name} f={f} i={i} />)}</div>
+        <div className="mt-12 grid gap-4 sm:grid-cols-3">
+          {[['/img/lotus.webp','Lotus'],['/img/jasmine-close.webp','Jasmine'],['/img/red-rose.webp','Dutch roses']].map(([src,label],i) => (
+            <figure key={label} className="img-reveal img-zoom group relative overflow-hidden rounded-[28px] shadow-lg" style={{ transitionDelay: `${i * 90}ms` }}>
+              <img src={src} alt={label} loading="lazy" className="h-72 w-full object-cover transition duration-700 group-hover:scale-110" />
+              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-deep/90 to-transparent px-5 pb-5 pt-14 font-display text-2xl text-cream">{label}</figcaption>
+            </figure>
+          ))}
+        </div>
         <div className="reveal mt-12 grid items-center gap-8 rounded-[32px] bg-deep p-8 text-cream sm:p-12 lg:grid-cols-[1.3fr_1fr]">
           <div>
             <h2 className="font-display text-3xl sm:text-4xl">Buying for a market or an event?</h2>
@@ -383,13 +428,13 @@ function Flowers() {
 
 function Process() {
   return (<main>
-    <PageHero kicker="Our process" title="Cold-chain driven, harvest to airport" sub="The process that works is very cold-chain driven — every step protects freshness until your market receives the box." img="/img/white-bloom.webp" />
+    <PageHero kicker="Our process" title="Cold-chain driven, harvest to airport" sub="The process that works is very cold-chain driven — every step protects freshness until your market receives the box." img="/img/greenhouse.webp" />
     <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {steps.map((s, i) => <StepCard key={s.title} s={s} i={i} />)}
       </div>
       <div className="reveal img-zoom relative mt-12 overflow-hidden rounded-[32px] shadow-xl">
-        <img src="/img/hero-roses.webp" alt="Fresh red roses" className="h-80 w-full object-cover sm:h-[26rem]" loading="lazy" />
+        <img src="/img/packing.webp" alt="Deleafing and packing fresh flowers" className="h-80 w-full object-cover sm:h-[26rem]" loading="lazy" />
         <div className="absolute inset-0 flex items-end bg-gradient-to-t from-deep/95 via-deep/30 to-transparent p-7 sm:p-12">
           <div>
             <p className="eyebrow !text-goldbg">Every box</p>
@@ -404,7 +449,7 @@ function Process() {
 
 function ExportPage() {
   return (<main>
-    <PageHero kicker="Export" title="From Bengaluru to your market" sub="We pack for air shipment to the Gulf, Singapore, Malaysia and other international markets." img="/img/pink-roses.webp" />
+    <PageHero kicker="Export" title="From Bengaluru to your market" sub="We pack for air shipment to the Gulf, Singapore, Malaysia and other international markets." img="/img/air-shipment.webp" />
     <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {markets.map((m, i) => (
@@ -428,7 +473,7 @@ function ExportPage() {
           <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-gold mt-8 w-full sm:w-auto"><MessageCircle size={19} /> Start on WhatsApp</a>
         </div>
         <div className="reveal-r img-zoom overflow-hidden rounded-t-[999px] rounded-b-[32px] shadow-2xl">
-          <img src="/img/bouquet.webp" alt="Fresh roses packed for export" className="h-full min-h-[26rem] w-full object-cover" loading="lazy" />
+          <img src="/img/rose-handling.webp" alt="Fresh roses being bundled for export" className="h-full min-h-[26rem] w-full object-cover" loading="lazy" />
         </div>
       </div>
     </section>
@@ -440,7 +485,7 @@ function Contact() {
   const send = () => window.open(WA(`Hello Deccan Flora Exports, I am ${form.name || '___'}. Enquiry: ${form.flower}, Quantity: ${form.qty || '___'}, Destination market: ${form.market || '___'}`), '_blank')
   const input = 'min-h-12 w-full rounded-2xl border hairline bg-cream px-4 font-semibold text-deep outline-none transition focus:border-gold'
   return (<main>
-    <PageHero kicker="Contact" title="Talk to Deccan Flora Exports" sub="Call or WhatsApp us for export enquiries. Open 9 AM – 7 PM, Saturday and Sunday available." img="/img/seasonal.webp" />
+    <PageHero kicker="Contact" title="Talk to Deccan Flora Exports" sub="Call or WhatsApp us for export enquiries. Open 9 AM – 7 PM, Saturday and Sunday available." img="/img/jasmine.webp" />
     <section className="relative overflow-hidden py-16 lg:py-24">
       <div className="relative mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] gap-10 px-4 sm:px-6 lg:grid-cols-2">
         <div className="reveal-l min-w-0 space-y-4">
