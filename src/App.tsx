@@ -297,7 +297,7 @@ function Home({ go, scrollY }: { go: (p: Page) => void; scrollY: number }) {
         </div>
         <div className="reveal relative mt-14 overflow-hidden rounded-[32px] border border-lime/25 bg-white/[0.05] px-7 py-10 backdrop-blur sm:px-12">
           <svg className="pointer-events-none absolute inset-x-0 top-1/2 hidden h-24 w-full -translate-y-1/2 lg:block" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0,80 C300,0 600,100 900,20 L1200,60" fill="none" stroke="#fcb040" strokeWidth="2.5" className="route-line" opacity="0.7" />
+            <path d="M0,80 C300,0 600,100 900,20 L1200,60" fill="none" stroke="#d9a441" strokeWidth="2.5" className="route-line" opacity="0.7" />
           </svg>
           <p className="relative text-[12px] font-extrabold uppercase tracking-[0.32em] text-orange">Bengaluru → your market</p>
           <div className="relative mt-6 flex flex-wrap gap-3">
