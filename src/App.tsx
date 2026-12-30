@@ -70,16 +70,16 @@ export default function App() {
       {/* announcement strip — Morphera pattern */}
       <div className="fixed inset-x-0 top-0 z-50">
         <div className="bg-deep text-cream">
-          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 text-[12.5px] font-semibold sm:px-6">
-            <span className="flex items-center gap-2"><MapPin size={13} className="text-goldbg" /> Kundalahalli Gate, Bengaluru</span>
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 text-[11.5px] font-semibold sm:px-6 sm:text-[12.5px]">
+            <span className="flex min-w-0 items-center gap-2"><MapPin size={13} className="shrink-0 text-goldbg" /> <span className="truncate">Kundalahalli Gate, Bengaluru</span></span>
             <span className="hidden items-center gap-2 md:flex"><Clock size={13} className="text-goldbg" /> Open 9 AM – 7 PM · Sat &amp; Sun available</span>
-            <a href={`tel:+91${PHONE}`} className="flex items-center gap-2 font-bold text-goldbg"><Phone size={13} /> +91 {PHONE}</a>
+            <a href={`tel:+91${PHONE}`} className="flex shrink-0 items-center gap-2 whitespace-nowrap font-bold text-goldbg"><Phone size={13} /> +91 {PHONE}</a>
           </div>
         </div>
         <header className="border-b hairline bg-cream/90 backdrop-blur-md">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-            <button onClick={() => go('Home')} aria-label="Deccan Flora Exports home" className="shrink-0">
-              <img src="/img/logo.png" alt="DFX — Deccan Flora Exports" className="h-10 w-auto sm:h-12" />
+            <button onClick={() => go('Home')} aria-label="Deccan Flora Exports home" className="flex min-h-11 shrink-0 items-center">
+              <img src="/img/logo.png" alt="DFX — Deccan Flora Exports" className="h-9 w-auto sm:h-12" />
             </button>
             <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
               {pages.map(p => (
@@ -87,8 +87,8 @@ export default function App() {
               ))}
             </nav>
             <div className="flex items-center gap-2">
-              <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-gold hidden !min-h-11 !px-6 sm:inline-flex"><MessageCircle size={17} /> Export enquiry</a>
-              <button onClick={() => setMenu(!menu)} aria-label="Menu" className="flex h-11 w-11 items-center justify-center rounded-full bg-deep text-cream lg:hidden">{menu ? <X /> : <Menu />}</button>
+              <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-gold hidden min-h-11 px-6 md:inline-flex"><MessageCircle size={17} /> Export enquiry</a>
+              <button onClick={() => setMenu(!menu)} aria-label="Menu" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-deep text-cream lg:hidden">{menu ? <X /> : <Menu />}</button>
             </div>
           </div>
           {menu && (
@@ -115,14 +115,14 @@ export default function App() {
           </div>
           <div>
             <h3 className="font-display text-2xl text-goldbg">Explore</h3>
-            <div className="mt-4 space-y-1">{pages.map(p => <button key={p} onClick={() => go(p)} className="block min-h-10 py-1 font-semibold text-cream/75 transition hover:translate-x-1 hover:text-cream">{p}</button>)}</div>
+            <div className="mt-4 space-y-1">{pages.map(p => <button key={p} onClick={() => go(p)} className="flex min-h-11 items-center py-1 font-semibold text-cream/75 transition hover:translate-x-1 hover:text-cream">{p}</button>)}</div>
           </div>
           <div>
             <h3 className="font-display text-2xl text-goldbg">Contact</h3>
             <div className="mt-4 space-y-3 text-cream/75">
               <p className="flex gap-2"><MapPin size={18} className="mt-0.5 shrink-0 text-gold" /> #43 Lakshmi Narayana Pura, Kundalahalli Gate, AECS Layout, Bengaluru 560037</p>
-              <a href={`tel:+91${PHONE}`} className="flex min-h-10 items-center gap-2 font-bold hover:text-cream"><Phone size={17} className="text-gold" /> +91 {PHONE}</a>
-              <a href="mailto:deccanfloraexports@gmail.com" className="flex min-h-10 items-center gap-2 break-all hover:text-cream"><Mail size={17} className="shrink-0 text-gold" /> deccanfloraexports@gmail.com</a>
+              <a href={`tel:+91${PHONE}`} className="flex min-h-11 items-center gap-2 font-bold hover:text-cream"><Phone size={17} className="text-gold" /> +91 {PHONE}</a>
+              <a href="mailto:deccanfloraexports@gmail.com" className="flex min-h-11 items-center gap-2 break-all hover:text-cream"><Mail size={17} className="shrink-0 text-gold" /> deccanfloraexports@gmail.com</a>
               <p className="flex gap-2"><Clock size={17} className="mt-0.5 text-gold" /> 9 AM – 7 PM · Saturday &amp; Sunday available</p>
             </div>
           </div>
@@ -136,7 +136,7 @@ export default function App() {
       </footer>
 
       <a href={ENQUIRY} target="_blank" rel="noreferrer" aria-label="WhatsApp enquiry"
-        className="floaty fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25d366] text-white shadow-2xl transition hover:scale-110">
+        className="floaty fixed bottom-4 right-4 z-50 flex h-14 w-14 sm:bottom-5 sm:right-5 items-center justify-center rounded-full bg-[#25d366] text-white shadow-2xl transition hover:scale-110">
         <MessageCircle size={27} />
       </a>
     </div>
@@ -146,24 +146,24 @@ export default function App() {
 function Home({ go, scrollY }: { go: (p: Page) => void; scrollY: number }) {
   return (<main>
     {/* HERO — Balaji formula: cream canvas, giant Marcellus overlapping arch photo, meta row */}
-    <section className="relative overflow-hidden pt-[122px] sm:pt-[134px]">
+    <section className="relative overflow-hidden pt-[104px] sm:pt-[128px]">
       <span aria-hidden="true" className="font-display pointer-events-none absolute -right-6 top-28 hidden select-none text-[190px] leading-none text-gold/10 lg:block">DFX</span>
       <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 pb-14 pt-8 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:pb-20 lg:pt-12">
         <div className="relative z-10">
           <p className="rise eyebrow flex items-center gap-3"><span className="h-px w-10 bg-gold" /> Deccan Flora Exports · Bengaluru</p>
-          <h1 className="rise rise-1 font-display mt-6 text-[52px] leading-[1.02] text-deep sm:text-7xl lg:text-[92px]">
+          <h1 className="rise rise-1 font-display mt-6 text-[44px] leading-[1.04] min-[400px]:text-[52px] text-deep sm:text-7xl lg:text-[92px]">
             Fresh cut flowers,<br />flown from<br /><span className="text-goldbright">the Deccan.</span>
           </h1>
           <p className="rise rise-2 mt-7 max-w-xl text-lg leading-relaxed text-ink/75">
             Export-grade Dutch roses, lotus, jasmine and seasonal blooms — harvested fresh, graded, pre-cooled and packed for air shipment to the Gulf, Singapore, Malaysia and beyond.
           </p>
-          <div className="rise rise-3 mt-9 flex flex-wrap gap-3">
-            <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-gold">Send export enquiry <ArrowRight size={18} /></a>
-            <button onClick={() => go('Flowers')} className="btn btn-line">See our flowers</button>
+          <div className="rise rise-3 mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-gold w-full sm:w-auto">Send export enquiry <ArrowRight size={18} /></a>
+            <button onClick={() => go('Flowers')} className="btn btn-line w-full sm:w-auto">See our flowers</button>
           </div>
-          <div className="rise rise-4 mt-12 grid max-w-xl grid-cols-3 gap-4 border-t hairline pt-6">
+          <div className="rise rise-4 mt-12 grid max-w-xl grid-cols-3 gap-3 border-t hairline pt-6 sm:gap-4">
             {[['Dutch Roses', 'Lotus · Jasmine'], ['Gulf · Singapore', 'Malaysia · Intl.'], ['9 AM – 7 PM', 'Sat & Sun open']].map(([a, b]) => (
-              <div key={a}><p className="font-display text-lg leading-tight text-deep sm:text-xl">{a}</p><p className="mt-1 text-[12px] font-bold uppercase tracking-[0.14em] text-ink/50">{b}</p></div>
+              <div key={a}><p className="font-display text-[15px] leading-tight text-deep min-[400px]:text-lg sm:text-xl">{a}</p><p className="mt-1 text-[12px] font-bold uppercase tracking-[0.14em] text-ink/50">{b}</p></div>
             ))}
           </div>
         </div>
@@ -172,10 +172,10 @@ function Home({ go, scrollY }: { go: (p: Page) => void; scrollY: number }) {
             <img src="/img/hero-roses.webp" alt="Fresh red Dutch roses" className="aspect-[4/5] w-full object-cover"
               style={{ transform: `translateY(${Math.min(scrollY * 0.06, 40)}px) scale(1.12)` }} />
           </div>
-          <div className="img-zoom absolute -left-4 bottom-14 hidden w-36 overflow-hidden rounded-3xl border-4 border-cream shadow-2xl sm:block lg:-left-14 lg:w-44">
+          <div className="img-zoom absolute left-0 bottom-14 hidden w-36 overflow-hidden rounded-3xl border-4 border-cream shadow-2xl sm:block lg:-left-14 lg:w-44">
             <img src="/img/pink-roses.webp" alt="Pink roses" className="aspect-square w-full object-cover" />
           </div>
-          <div className="floaty absolute -right-2 top-16 rounded-3xl bg-deep px-5 py-4 text-cream shadow-2xl lg:-right-8">
+          <div className="floaty absolute right-2 top-16 max-w-[calc(100vw-2.5rem)] rounded-3xl sm:right-4 bg-deep px-5 py-4 text-cream shadow-2xl xl:-right-8">
             <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-goldbg"><Snowflake size={14} /> Cold-chain packed</p>
             <p className="font-display mt-1 text-lg">Harvest → pre-cool → air</p>
           </div>
@@ -202,7 +202,7 @@ function Home({ go, scrollY }: { go: (p: Page) => void; scrollY: number }) {
               <span key={t} className="flex items-center gap-2.5 rounded-2xl border hairline bg-milk px-4 py-3 font-bold text-deep"><BadgeCheck size={19} className="shrink-0 text-goldbright" /> {t}</span>
             ))}
           </div>
-          <button onClick={() => go('Process')} className="btn btn-ink mt-9">How we pack <ArrowRight size={18} className="text-goldbg" /></button>
+          <button onClick={() => go('Process')} className="btn btn-ink mt-9 w-full sm:w-auto">How we pack <ArrowRight size={18} className="text-goldbg" /></button>
         </div>
         <div className="reveal-r relative">
           <div className="grid grid-cols-2 gap-4">
@@ -293,7 +293,7 @@ function Home({ go, scrollY }: { go: (p: Page) => void; scrollY: number }) {
       <div className="mt-10 space-y-3">
         {faqs.map((f, i) => (
           <details key={f.q} className="reveal group rounded-3xl border hairline bg-milk px-6 py-5 open:shadow-lg" style={{ transitionDelay: `${i * 50}ms` }}>
-            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-display text-[22px] text-deep">
+            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 font-display text-xl sm:text-[22px] text-deep">
               {f.q}<span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-goldbg text-deep transition group-open:rotate-45"><ArrowUpRight size={18} /></span>
             </summary>
             <p className="mt-3 leading-relaxed text-ink/75">{f.a}</p>
@@ -342,11 +342,11 @@ function FlowerCard({ f, i, dark = false }: { f: typeof flowers[number]; i: numb
 
 function PageHero({ kicker, title, sub, img }: { kicker: string; title: string; sub: string; img: string }) {
   return (
-    <section className="relative overflow-hidden pt-[122px] sm:pt-[134px]">
+    <section className="relative overflow-hidden pt-[104px] sm:pt-[128px]">
       <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 pb-14 pt-8 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:pb-20 lg:pt-12">
         <div>
           <p className="rise eyebrow flex items-center gap-3"><span className="h-px w-10 bg-gold" /> {kicker}</p>
-          <h1 className="rise rise-1 font-display mt-5 text-5xl leading-[1.04] text-deep sm:text-6xl lg:text-7xl">{title}</h1>
+          <h1 className="rise rise-1 font-display mt-5 text-[40px] leading-[1.06] text-deep sm:text-6xl lg:text-7xl">{title}</h1>
           <p className="rise rise-2 mt-5 max-w-2xl text-lg leading-relaxed text-ink/75">{sub}</p>
           <div className="rise rise-3 mt-8 h-[3px] w-32 rounded-full bg-gold" />
         </div>
@@ -425,7 +425,7 @@ function ExportPage() {
               <li key={t} className="flex items-center gap-3 rounded-2xl border hairline bg-milk px-5 py-4 text-lg font-semibold text-deep"><Flower2 className="shrink-0 text-goldbright" size={21} />{t}</li>
             ))}
           </ul>
-          <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-gold mt-8"><MessageCircle size={19} /> Start on WhatsApp</a>
+          <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-gold mt-8 w-full sm:w-auto"><MessageCircle size={19} /> Start on WhatsApp</a>
         </div>
         <div className="reveal-r img-zoom overflow-hidden rounded-t-[999px] rounded-b-[32px] shadow-2xl">
           <img src="/img/bouquet.webp" alt="Fresh roses packed for export" className="h-full min-h-[26rem] w-full object-cover" loading="lazy" />
@@ -442,8 +442,8 @@ function Contact() {
   return (<main>
     <PageHero kicker="Contact" title="Talk to Deccan Flora Exports" sub="Call or WhatsApp us for export enquiries. Open 9 AM – 7 PM, Saturday and Sunday available." img="/img/seasonal.webp" />
     <section className="relative overflow-hidden py-16 lg:py-24">
-      <div className="relative mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-2">
-        <div className="reveal-l space-y-4">
+      <div className="relative mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] gap-10 px-4 sm:px-6 lg:grid-cols-2">
+        <div className="reveal-l min-w-0 space-y-4">
           {[
             { icon: Phone, label: 'Phone / WhatsApp', value: `+91 ${PHONE}`, href: `tel:+91${PHONE}` },
             { icon: Mail, label: 'Email', value: 'deccanfloraexports@gmail.com', href: 'mailto:deccanfloraexports@gmail.com' },
@@ -454,11 +454,11 @@ function Contact() {
             <a key={c.label} href={c.href || undefined} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer"
               className="card-lift flex items-center gap-4 rounded-[24px] border hairline bg-milk p-5">
               <span className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-2xl bg-deep text-goldbg"><c.icon size={23} /></span>
-              <span className="min-w-0"><span className="eyebrow block !text-[11px]">{c.label}</span><span className="break-words font-bold text-deep">{c.value}</span></span>
+              <span className="min-w-0"><span className="eyebrow block !text-[11px]">{c.label}</span><span className="break-all font-bold text-deep">{c.value}</span></span>
             </a>
           ))}
         </div>
-        <div className="reveal-r rounded-[32px] bg-deep p-8 text-cream sm:p-10">
+        <div className="reveal-r min-w-0 rounded-[32px] bg-deep p-6 min-[400px]:p-8 text-cream sm:p-10">
           <h2 className="font-display text-4xl">Export enquiry</h2>
           <p className="mt-2 text-cream/75">Fill this in — it opens WhatsApp with your enquiry ready to send.</p>
           <div className="mt-7 space-y-4">
@@ -486,7 +486,7 @@ function CtaBand() {
           <p className="eyebrow !text-goldbg">Gulf · Singapore · Malaysia · International</p>
           <h2 className="font-display mx-auto mt-4 max-w-2xl text-4xl sm:text-6xl">Need fresh flowers for <span className="text-goldbg">your market?</span></h2>
           <p className="mx-auto mt-5 max-w-xl text-lg text-cream/80">Send the flower, quantity and destination on WhatsApp. We reply during business hours, 9 AM – 7 PM.</p>
-          <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-gold mt-9"><MessageCircle size={19} /> WhatsApp +91 {PHONE}</a>
+          <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-gold mt-9 w-full sm:w-auto"><MessageCircle size={19} /> WhatsApp +91 {PHONE}</a>
         </div>
       </div>
     </section>
