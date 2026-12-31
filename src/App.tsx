@@ -284,6 +284,8 @@ function Home({ go }: { go: (p: Page) => void; scrollY: number }) {
       </div>
     </section>
 
+    <Founder />
+
     {/* Gallery */}
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
       <h2 className="text-2xl font-extrabold text-[#222] sm:text-3xl">Flower Gallery</h2>
@@ -320,6 +322,32 @@ function Home({ go }: { go: (p: Page) => void; scrollY: number }) {
     </section>
     <CtaBand />
   </main>)
+}
+
+function Founder() {
+  return (
+    <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6" aria-labelledby="founder-heading">
+      <div className="grid items-center gap-8 overflow-hidden rounded-lg border hairline bg-[#f7faf5] p-5 sm:p-8 lg:grid-cols-[380px_1fr] lg:gap-12 lg:p-10">
+        <div className="mx-auto w-full max-w-[360px] overflow-hidden rounded-lg lg:mx-0">
+          <img src="/img/founder-sirisha.webp" alt="Sirisha Sirisubramanyam, Founder of Deccan Flora Exports" loading="lazy" className="aspect-[4/5] w-full object-cover object-top" />
+        </div>
+        <div className="min-w-0">
+          <p className="text-sm font-extrabold uppercase tracking-wide text-leaf">Meet the Founder</p>
+          <h2 id="founder-heading" className="mt-2 text-3xl font-extrabold text-[#222] sm:text-4xl">Sirisha Sirisubramanyam</h2>
+          <p className="mt-1 font-bold text-[#555]">Founder, Deccan Flora Exports</p>
+          <p className="mt-5 max-w-3xl text-[16px] leading-relaxed text-[#444] sm:text-lg">
+            A visionary leader driven by a deep passion for the floral industry, Sirisha combines extensive experience in international exports and strategic marketing with an unwavering dedication to quality. Her specialized expertise in end-to-end cold chain logistics ensures peak product freshness from farm to destination. By fostering transparent, long-term partnerships with global buyers, she consistently drives sustainable scaling and market expansion.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-2">
+            {['International exports', 'Cold-chain logistics', 'Global buyer partnerships'].map(t => (
+              <span key={t} className="rounded-full border border-[#b9d2ba] bg-white px-4 py-2 text-sm font-bold text-[#145c26]">{t}</span>
+            ))}
+          </div>
+          <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-gold mt-7 w-full sm:w-auto"><MessageCircle size={18} /> Talk to Us on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  )
 }
 
 function StepCard({ s, i }: { s: typeof steps[number]; i: number }) {
@@ -462,6 +490,7 @@ function Contact() {
   const input = 'min-h-12 w-full rounded-2xl border hairline bg-cream px-4 font-semibold text-deep outline-none transition focus:border-gold'
   return (<main>
     <PageHero kicker="Contact" title="Talk to Deccan Flora Exports" sub="Call or WhatsApp us for export enquiries. Open 9 AM – 7 PM, Saturday and Sunday available." img="/img/jasmine.webp" />
+    <Founder />
     <section className="relative overflow-hidden py-20 lg:py-32">
       <div className="relative mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] gap-10 px-4 sm:px-6 lg:grid-cols-2">
         <div className="reveal-l min-w-0 space-y-4">
