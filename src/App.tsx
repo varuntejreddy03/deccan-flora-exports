@@ -248,23 +248,24 @@ function About({ go }: { go: (p: Page) => void }) {
   return (<main className="bg-white">
     <PageHero kicker="About us" title="Deccan Flora Exports" sub="Bengaluru-based exporter of fresh cut flowers from the Deccan region of Karnataka — harvested fresh, graded, pre-cooled and packed for air shipment." img="/img/greenhouse.webp" />
     <Founder />
-    <section className="bg-[#f7f7f7] py-10">
+    <section className="border-y hairline bg-[#f7faf5] py-10 lg:py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <h2 className="text-2xl font-extrabold text-[#222] sm:text-3xl">Why Deccan Flora Exports</h2>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {why.map(w=>(<div key={w.title} className="rounded-lg bg-white p-5"><w.icon size={28} className="text-leaf"/><h3 className="mt-3 font-extrabold text-[#222]">{w.title}</h3><p className="mt-1 text-[15px] text-[#555]">{w.text}</p></div>))}
+          {why.map(w=>(<div key={w.title} className="rounded-xl border hairline bg-white p-5 shadow-[0_6px_24px_-20px_rgba(23,53,31,.5)] transition hover:-translate-y-1 sm:p-6"><span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#eef6ee] text-leaf"><w.icon size={22} /></span><h3 className="mt-3 font-extrabold text-[#222]">{w.title}</h3><p className="mt-1 text-[15px] text-[#555]">{w.text}</p></div>))}
         </div>
-        <div className="mt-6 flex flex-wrap gap-2">{markets.map(m=><span key={m} className="rounded-full bg-white px-4 py-2 text-sm font-bold text-[#333]">✈ {m}</span>)}</div>
+        <div className="mt-6 flex flex-wrap gap-2">{markets.map(m=><span key={m} className="rounded-full border border-[#cfe0cf] bg-white px-4 py-2 text-sm font-bold text-[#145c26]">{m}</span>)}</div>
       </div>
     </section>
-    <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-      <h2 className="text-2xl font-extrabold text-[#222] sm:text-3xl">Regular Supply Enquiry</h2>
+    <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:py-14">
+      <p className="text-[13px] font-extrabold uppercase tracking-[.14em] text-leaf">Supply plans</p>
+      <h2 className="mt-1 text-2xl font-extrabold text-[#222] sm:text-3xl">Regular Supply Enquiry</h2>
       <div className="mt-5 grid gap-4 md:grid-cols-3">
-        {supplyPlans.map(p=>(<article key={p.name} className="rounded-lg border hairline bg-white p-5"><p className="text-xs font-bold uppercase tracking-wide text-[#777]">Export Supply</p><h3 className="mt-1 text-lg font-extrabold text-[#222]">{p.name}</h3><p className="mt-2 text-[15px] text-[#555]">{p.note}</p><p className="mt-3 font-extrabold text-leaf">Price on enquiry</p><a href={WA(`Hello Deccan Flora Exports, I want a ${p.name.toLowerCase()}. Flower: ___, Quantity: ___, Destination market: ___`)} target="_blank" rel="noreferrer" className="btn btn-accent mt-4 w-full !px-4 sm:!px-6"><MessageCircle size={18} /> Enquire Now <ArrowRight size={17} className="btn-arrow" /></a></article>))}
+        {supplyPlans.map(p=>(<article key={p.name} className="rounded-xl border hairline bg-white p-5 shadow-[0_6px_24px_-20px_rgba(23,53,31,.5)] transition hover:-translate-y-1 sm:p-6"><p className="text-xs font-bold uppercase tracking-wide text-[#777]">Export Supply</p><h3 className="mt-1 text-lg font-extrabold text-[#222]">{p.name}</h3><p className="mt-2 text-[15px] text-[#555]">{p.note}</p><p className="mt-3 font-extrabold text-leaf">Price on enquiry</p><a href={WA(`Hello Deccan Flora Exports, I want a ${p.name.toLowerCase()}. Flower: ___, Quantity: ___, Destination market: ___`)} target="_blank" rel="noreferrer" className="btn btn-accent mt-4 w-full !px-4 sm:!px-6"><MessageCircle size={18} /> Enquire Now <ArrowRight size={17} className="btn-arrow" /></a></article>))}
       </div>
       <h2 className="mt-12 text-2xl font-extrabold text-[#222] sm:text-3xl">Flower Gallery</h2>
       <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-        {gallery.map(([src,label])=>(<figure key={src} className="overflow-hidden rounded-lg"><img src={src} alt={label} loading="lazy" className="aspect-square w-full object-cover"/><figcaption className="py-2 text-center text-sm font-bold text-[#333]">{label}</figcaption></figure>))}
+        {gallery.map(([src,label])=>(<figure key={src} className="group overflow-hidden rounded-xl"><span className="block overflow-hidden rounded-xl"><img src={src} alt={label} loading="lazy" className="aspect-square w-full object-cover transition duration-700 group-hover:scale-105"/></span><figcaption className="py-2 text-center text-sm font-bold text-[#333]">{label}</figcaption></figure>))}
       </div>
     </section>
     <section className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
@@ -281,8 +282,8 @@ function About({ go }: { go: (p: Page) => void }) {
 function Founder() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6" aria-labelledby="founder-heading">
-      <div className="grid items-center gap-8 overflow-hidden rounded-lg border hairline bg-[#f7faf5] p-5 sm:p-8 lg:grid-cols-[380px_1fr] lg:gap-12 lg:p-10">
-        <div className="mx-auto w-full max-w-[360px] overflow-hidden rounded-lg lg:mx-0">
+      <div className="grid items-center gap-8 overflow-hidden rounded-xl border hairline bg-[#f7faf5] p-5 sm:p-8 lg:grid-cols-[380px_1fr] lg:gap-12 lg:p-10">
+        <div className="mx-auto w-full max-w-[360px] overflow-hidden rounded-xl lg:mx-0">
           <img src="/img/founder-sirisha.webp" alt="Sirisha Sirisubramanyam, Founder of Deccan Flora Exports" loading="lazy" className="aspect-[4/5] w-full object-cover object-top" />
         </div>
         <div className="min-w-0">
@@ -306,26 +307,25 @@ function Founder() {
 
 function StepCard({ s, i }: { s: typeof steps[number]; i: number }) {
   return (
-    <div className="reveal card-lift group relative overflow-hidden rounded-[28px] border hairline bg-milk p-7 shadow-sm" style={{ transitionDelay: `${i * 70}ms` }}>
-      <div className="img-zoom relative -mx-7 -mt-7 mb-6 h-44 overflow-hidden">
-        <img src={s.img} alt={s.title} loading="lazy" className="h-full w-full object-cover" style={{ objectPosition: i === 2 ? '50% 18%' : '50% 50%' }} />
-        <span className="absolute inset-0 bg-gradient-to-t from-deep/55 to-transparent" />
-        <span className="font-display absolute bottom-3 right-5 text-5xl text-cream/90">0{i + 1}</span>
+    <article className="group overflow-hidden rounded-xl border hairline bg-white shadow-[0_6px_24px_-18px_rgba(23,53,31,.45)] transition hover:-translate-y-1 hover:shadow-[0_16px_36px_-20px_rgba(23,53,31,.5)]">
+      <div className="relative overflow-hidden">
+        <img src={s.img} alt={s.title} loading="lazy" className="aspect-[16/10] w-full object-cover transition duration-700 group-hover:scale-105" style={{ objectPosition: i === 2 ? '50% 18%' : '50% 50%' }} />
+        <span className="absolute left-3 top-3 flex h-9 min-w-9 items-center justify-center rounded-full bg-white px-2 text-sm font-extrabold text-leaf shadow">0{i + 1}</span>
       </div>
-      <span className="relative -mt-14 flex h-16 w-16 items-center justify-center rounded-3xl bg-deep text-goldbg shadow-xl ring-4 ring-milk"><s.icon size={30} /></span>
-      <h3 className="font-display relative mt-6 text-[28px] text-deep">{s.title}</h3>
-      <p className="relative mt-2 leading-relaxed text-ink">{s.text}</p>
-      <span className="relative mt-5 block h-[3px] w-14 rounded-full bg-gold transition-all duration-500 group-hover:w-full" />
-    </div>
+      <div className="p-5 sm:p-6">
+        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#eef6ee] text-leaf"><s.icon size={22} /></span>
+        <h3 className="mt-4 text-lg font-extrabold text-[#222]">{s.title}</h3>
+        <p className="mt-1.5 text-[15px] leading-relaxed text-[#555]">{s.text}</p>
+      </div>
+    </article>
   )
 }
 
 function FlowerCard({ f }: { f: typeof flowers[number]; i: number; dark?: boolean }) {
   return (
-    <article className="overflow-hidden rounded-lg border hairline bg-white">
-      <div className="relative"><img src={f.img} alt={f.name} loading="lazy" className="aspect-square w-full object-cover" /></div>
+    <article className="group overflow-hidden rounded-xl border hairline bg-white shadow-[0_6px_24px_-18px_rgba(23,53,31,.45)] transition hover:-translate-y-1 hover:shadow-[0_16px_36px_-20px_rgba(23,53,31,.5)]">
+      <div className="relative overflow-hidden"><img src={f.img} alt={f.name} loading="lazy" className="aspect-square w-full object-cover transition duration-700 group-hover:scale-105" /><span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide text-leaf shadow-sm">{f.tag}</span></div>
       <div className="p-4">
-        <p className="text-xs font-bold uppercase tracking-wide text-[#888]">{f.tag}</p>
         <h3 className="mt-1 text-base font-extrabold leading-snug text-[#222] sm:text-lg">{f.name}</h3>
         <p className="mt-1 hidden text-sm text-[#666] sm:block">{f.note}</p>
         <p className="mt-2 font-extrabold text-leaf">Price on enquiry</p>
@@ -337,21 +337,18 @@ function FlowerCard({ f }: { f: typeof flowers[number]; i: number; dark?: boolea
 
 function PageHero({ kicker, title, sub, img }: { kicker: string; title: string; sub: string; img: string }) {
   return (
-    <section className="relative overflow-hidden">
-      <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 pb-14 pt-8 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:pb-20 lg:pt-12">
-        <div>
-          <p className="rise eyebrow flex items-center gap-3"><span className="h-px w-10 bg-gold" /> {kicker}</p>
-          <h1 className="rise rise-1 font-display mt-5 text-[40px] leading-[1.06] text-deep sm:text-6xl lg:text-7xl">{title}</h1>
-          <p className="rise rise-2 mt-5 max-w-2xl text-lg leading-relaxed text-ink">{sub}</p>
-          <div className="rise rise-3 mt-8 h-[3px] w-32 rounded-full bg-gold" />
+    <section className="border-b hairline bg-[#f7faf5]">
+      <div className="mx-auto grid max-w-7xl items-center gap-6 px-4 py-8 sm:px-6 sm:py-10 lg:grid-cols-[1.15fr_.85fr] lg:gap-12 lg:py-12">
+        <div className="min-w-0">
+          <p className="text-[13px] font-extrabold uppercase tracking-[.14em] text-leaf">{kicker}</p>
+          <h1 className="mt-2 text-[32px] font-extrabold leading-[1.12] text-[#1d2a20] sm:text-[42px] lg:text-[48px]">{title}</h1>
+          <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-[#555] sm:text-lg">{sub}</p>
+          <div className="mt-5 flex flex-wrap gap-2">
+            {['Dutch Roses','Lotus','Jasmine','Seasonal Blooms'].map(t=><span key={t} className="rounded-full border border-[#cfe0cf] bg-white px-3.5 py-1.5 text-[13px] font-bold text-[#145c26]">{t}</span>)}
+          </div>
         </div>
-        <div className="rise rise-2 img-zoom mx-auto w-full max-w-[440px] overflow-hidden rounded-lg">
-          <img src={img} alt="" className="aspect-[4/3] w-full object-cover lg:aspect-[4/5]" />
-        </div>
-      </div>
-      <div className="relative overflow-hidden bg-deep py-3 text-cream" aria-hidden="true">
-        <div className="marquee flex w-max gap-10 whitespace-nowrap font-display text-xl">
-          {[0, 1].map(i => <span key={i} className="flex gap-8">{['Dutch Roses', 'Lotus', 'Jasmine', 'Seasonal Blooms', 'Cold-Chain Packed', 'Air Shipment'].map(t => <span key={t} className="flex items-center gap-8">{t} <Flower2 size={14} className="text-goldbg" /></span>)}</span>)}
+        <div className="overflow-hidden rounded-xl shadow-sm">
+          <img src={img} alt="" className="aspect-[16/10] w-full object-cover lg:aspect-[4/3]" />
         </div>
       </div>
     </section>
@@ -359,44 +356,52 @@ function PageHero({ kicker, title, sub, img }: { kicker: string; title: string; 
 }
 
 function Flowers() {
-  return (<main>
+  return (<main className="bg-white">
     <PageHero kicker="Our flowers" title="Export-grade blooms from Karnataka" sub="Dutch roses, lotus, jasmine and seasonal flowers — harvested fresh and packed cold for air shipment. Prices and availability on enquiry." img="/img/lotus-bud.webp" />
-    <section className="relative overflow-hidden py-20 lg:py-32">
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{flowers.map((f, i) => <FlowerCard key={f.name} f={f} i={i} />)}</div>
-        <div className="mt-12 grid gap-4 sm:grid-cols-3">
-          {[['/img/lotus.webp','Lotus'],['/img/jasmine-close.webp','Jasmine'],['/img/red-rose.webp','Dutch roses']].map(([src,label],i) => (
-            <figure key={label} className="img-reveal img-zoom group relative overflow-hidden rounded-[28px] shadow-lg" style={{ transitionDelay: `${i * 90}ms` }}>
-              <img src={src} alt={label} loading="lazy" className="h-72 w-full object-cover transition duration-700 group-hover:scale-110" />
-              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-deep/90 to-transparent px-5 pb-5 pt-14 font-display text-2xl text-cream">{label}</figcaption>
-            </figure>
-          ))}
+    <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:py-14">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div><p className="text-[13px] font-extrabold uppercase tracking-[.14em] text-leaf">Fresh flowers</p>
+        <h2 className="mt-1 text-2xl font-extrabold text-[#222] sm:text-3xl">Shop by flower</h2></div>
+        <p className="text-[15px] font-semibold text-[#666]">Price &amp; availability on enquiry</p>
+      </div>
+      <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">{flowers.map((f, i) => <FlowerCard key={f.name} f={f} i={i} />)}</div>
+
+      <h2 className="mt-14 text-2xl font-extrabold text-[#222] sm:text-3xl">From our farms &amp; packing</h2>
+      <div className="mt-6 grid gap-4 sm:grid-cols-3">
+        {[['/img/lotus.webp','Lotus'],['/img/jasmine-close.webp','Jasmine'],['/img/red-rose.webp','Dutch roses']].map(([src,label]) => (
+          <figure key={label} className="group overflow-hidden rounded-xl">
+            <span className="block overflow-hidden"><img src={src} alt={label} loading="lazy" className="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105" /></span>
+            <figcaption className="py-3 text-center text-[15px] font-extrabold text-[#333]">{label}</figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <div className="mt-10 grid items-center gap-5 rounded-xl bg-[#f7faf5] p-6 sm:p-8 lg:grid-cols-[1.3fr_auto]">
+        <div>
+          <h2 className="text-2xl font-extrabold text-[#222]">Buying for a market or an event?</h2>
+          <p className="mt-2 text-[#555]">Tell us the flower, quantity and destination. We will reply with current availability and export packing details.</p>
         </div>
-        <div className="reveal mt-12 grid items-center gap-8 rounded-[32px] bg-deep p-8 text-cream sm:p-12 lg:grid-cols-[1.3fr_1fr]">
-          <div>
-            <h2 className="font-display text-3xl sm:text-4xl">Buying for a market or an event?</h2>
-            <p className="mt-3 text-lg text-cream/75">Tell us the flower, quantity and destination. We will reply with current availability and export packing details.</p>
-          </div>
-          <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-accent w-full"><MessageCircle size={19} /> WhatsApp +91 {PHONE}</a>
-        </div>
+        <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-accent w-full lg:w-auto"><MessageCircle size={19} /> WhatsApp +91 {PHONE} <ArrowRight size={17} className="btn-arrow" /></a>
       </div>
     </section>
   </main>)
 }
 
 function Process() {
-  return (<main>
+  return (<main className="bg-white">
     <PageHero kicker="Our process" title="Cold-chain driven, harvest to airport" sub="The process that works is very cold-chain driven — every step protects freshness until your market receives the box." img="/img/greenhouse.webp" />
-    <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
-      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+    <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:py-14">
+      <p className="text-[13px] font-extrabold uppercase tracking-[.14em] text-leaf">Step by step</p>
+      <h2 className="mt-1 text-2xl font-extrabold text-[#222] sm:text-3xl">Harvest to air shipment</h2>
+      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {steps.map((s, i) => <StepCard key={s.title} s={s} i={i} />)}
       </div>
-      <div className="reveal img-zoom relative mt-12 overflow-hidden rounded-[32px] shadow-xl">
-        <img src="/img/packing.webp" alt="Deleafing and packing fresh flowers" className="h-80 w-full object-cover sm:h-[26rem]" loading="lazy" />
-        <div className="absolute inset-0 flex items-end bg-gradient-to-t from-deep/95 via-deep/30 to-transparent p-7 sm:p-12">
+      <div className="relative mt-10 overflow-hidden rounded-xl">
+        <img src="/img/packing.webp" alt="Deleafing and packing fresh flowers" className="h-72 w-full object-cover sm:h-96" loading="lazy" />
+        <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/75 via-black/25 to-transparent p-6 sm:p-10">
           <div>
-            <p className="eyebrow !text-goldbg">Every box</p>
-            <p className="font-display mt-2 max-w-2xl text-3xl text-white sm:text-5xl">Stem count and weight labelled on every export box.</p>
+            <p className="text-[13px] font-extrabold uppercase tracking-[.14em] text-[#ffd98a]">Every box</p>
+            <p className="mt-2 max-w-2xl text-2xl font-extrabold leading-tight text-white sm:text-4xl">Stem count and weight labelled on every export box.</p>
           </div>
         </div>
       </div>
@@ -406,48 +411,56 @@ function Process() {
 }
 
 function ExportPage() {
-  return (<main>
+  return (<main className="bg-white">
     <PageHero kicker="Export" title="From Bengaluru to your market" sub="We pack for air shipment to the Gulf, Singapore, Malaysia and other international markets." img="/img/air-shipment.webp" />
-    <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {markets.map((m, i) => (
-          <div key={m} className="reveal card-lift group rounded-[28px] bg-deep p-7 text-cream" style={{ transitionDelay: `${i * 70}ms` }}>
-            <Plane className="text-goldbg transition duration-500 group-hover:translate-x-2 group-hover:-translate-y-1" size={32} />
-            <h2 className="font-display mt-5 text-[30px]">{m}</h2>
-            <p className="mt-2 text-cream/70">Air-shipment packing from Bengaluru, Karnataka.</p>
-            <span className="mt-5 block h-[3px] w-12 rounded-full bg-gold transition-all duration-500 group-hover:w-full" />
-          </div>
+    <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:py-14">
+      <p className="text-[13px] font-extrabold uppercase tracking-[.14em] text-leaf">Markets we serve</p>
+      <h2 className="mt-1 text-2xl font-extrabold text-[#222] sm:text-3xl">Where we ship</h2>
+      <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {markets.map((m) => (
+          <article key={m} className="group rounded-xl border hairline bg-white p-5 shadow-[0_6px_24px_-18px_rgba(23,53,31,.45)] transition hover:-translate-y-1 sm:p-6">
+            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#eef6ee] text-leaf"><Plane size={22} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></span>
+            <h3 className="mt-4 text-lg font-extrabold leading-snug text-[#222] sm:text-xl">{m}</h3>
+            <p className="mt-1.5 text-[14px] leading-relaxed text-[#666]">Air-shipment packing from Bengaluru, Karnataka.</p>
+          </article>
         ))}
       </div>
-      <div className="mt-16 grid items-center gap-12 lg:grid-cols-2">
-        <div className="reveal-l">
-          <Kicker>Start an enquiry</Kicker>
-          <h2 className="font-display mt-4 text-4xl text-deep sm:text-5xl">What to send in your enquiry</h2>
-          <ul className="mt-7 space-y-3.5">
-            {['Flower name — Dutch roses, lotus, jasmine or seasonal', 'Quantity you need', 'Destination market / city', 'Date you need the shipment'].map(t => (
-              <li key={t} className="flex items-center gap-3 rounded-2xl border hairline bg-milk px-5 py-4 text-lg font-semibold text-deep"><Flower2 className="shrink-0 text-goldbright" size={21} />{t}</li>
+
+      <div className="mt-14 grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+        <div className="min-w-0">
+          <p className="text-[13px] font-extrabold uppercase tracking-[.14em] text-leaf">Start an enquiry</p>
+          <h2 className="mt-1 text-2xl font-extrabold text-[#222] sm:text-3xl">What to send in your enquiry</h2>
+          <ul className="mt-6 space-y-3">
+            {['Flower name — Dutch roses, lotus, jasmine or seasonal', 'Quantity you need', 'Destination market / city', 'Date you need the shipment'].map((t,i) => (
+              <li key={t} className="flex items-center gap-3.5 rounded-xl border hairline bg-[#fbfdfb] px-4 py-3.5 font-semibold text-[#333] sm:px-5">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-leaf text-sm font-extrabold text-white">{i+1}</span>{t}
+              </li>
             ))}
           </ul>
-          <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-accent mt-8 w-full sm:w-auto"><MessageCircle size={19} /> Start on WhatsApp</a>
+          <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-accent mt-7 w-full sm:w-auto"><MessageCircle size={19} /> Start on WhatsApp <ArrowRight size={17} className="btn-arrow" /></a>
         </div>
-        <div className="reveal-r img-zoom overflow-hidden rounded-lg">
-          <img src="/img/rose-handling.webp" alt="Fresh roses being bundled for export" className="h-full min-h-[26rem] w-full object-cover" loading="lazy" />
+        <div className="overflow-hidden rounded-xl">
+          <img src="/img/rose-handling.webp" alt="Fresh roses being bundled for export" className="aspect-[4/3] w-full object-cover lg:aspect-auto lg:h-[520px]" loading="lazy" />
         </div>
       </div>
     </section>
+    <CtaBand />
   </main>)
 }
 
 function Contact() {
   const [form, setForm] = useState({ name: '', flower: 'Dutch Roses', qty: '', market: '' })
   const send = () => window.open(WA(`Hello Deccan Flora Exports, I am ${form.name || '___'}. Enquiry: ${form.flower}, Quantity: ${form.qty || '___'}, Destination market: ${form.market || '___'}`), '_blank')
-  const input = 'min-h-12 w-full rounded-2xl border hairline bg-cream px-4 font-semibold text-deep outline-none transition focus:border-gold'
-  return (<main>
+  const input = 'min-h-[52px] w-full rounded-xl border hairline bg-white px-4 font-semibold text-[#222] outline-none transition placeholder:font-medium placeholder:text-[#999] focus:border-leaf focus:ring-4 focus:ring-[#1e7a34]/10'
+  const label = 'mb-1.5 block text-[13px] font-extrabold uppercase tracking-wide text-[#555]'
+  return (<main className="bg-white">
     <PageHero kicker="Contact" title="Talk to Deccan Flora Exports" sub="Call or WhatsApp us for export enquiries. Open 9 AM – 7 PM, Saturday and Sunday available." img="/img/jasmine.webp" />
-    <Founder />
-    <section className="relative overflow-hidden py-20 lg:py-32">
-      <div className="relative mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] gap-10 px-4 sm:px-6 lg:grid-cols-2">
-        <div className="reveal-l min-w-0 space-y-4">
+    <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:py-14">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-2 lg:gap-10">
+        <div className="min-w-0">
+          <p className="text-[13px] font-extrabold uppercase tracking-[.14em] text-leaf">Reach us</p>
+          <h2 className="mt-1 text-2xl font-extrabold text-[#222] sm:text-3xl">Contact details</h2>
+          <div className="mt-6 space-y-3">
           {[
             { icon: Phone, label: 'Phone / WhatsApp', value: `+91 ${PHONE}`, href: `tel:+91${PHONE}` },
             { icon: Mail, label: 'Email', value: 'deccanfloraexports@gmail.com', href: 'mailto:deccanfloraexports@gmail.com' },
@@ -456,41 +469,45 @@ function Contact() {
             { icon: Clock, label: 'Business hours', value: '9 AM – 7 PM · Saturday & Sunday available', href: '' },
           ].map(c => (
             <a key={c.label} href={c.href || undefined} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer"
-              className="card-lift flex items-center gap-4 rounded-[24px] border hairline bg-milk p-5">
-              <span className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-2xl bg-deep text-goldbg"><c.icon size={23} /></span>
-              <span className="min-w-0"><span className="eyebrow block !text-[11px]">{c.label}</span><span className="break-all font-bold text-deep">{c.value}</span></span>
+              className="flex items-center gap-4 rounded-xl border hairline bg-white p-4 shadow-[0_6px_24px_-20px_rgba(23,53,31,.5)] transition hover:-translate-y-0.5 hover:border-[#cfe0cf] sm:p-5">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#eef6ee] text-leaf"><c.icon size={22} /></span>
+              <span className="min-w-0"><span className="block text-[12px] font-extrabold uppercase tracking-wide text-[#888]">{c.label}</span><span className="break-all font-bold leading-snug text-[#222]">{c.value}</span></span>
+              {c.href && <ArrowUpRight size={18} className="ml-auto shrink-0 text-leaf" />}
             </a>
           ))}
-        </div>
-        <div className="reveal-r min-w-0 rounded-[32px] bg-deep p-6 min-[400px]:p-8 text-cream sm:p-10">
-          <h2 className="font-display text-4xl">Export enquiry</h2>
-          <p className="mt-2 text-cream/75">Fill this in — it opens WhatsApp with your enquiry ready to send.</p>
-          <div className="mt-7 space-y-4">
-            <input aria-label="Your name" placeholder="Your name" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} className={input} />
-            <select aria-label="Flower" value={form.flower} onChange={e => setForm({ ...form, flower: e.target.value })} className={input}>
-              {flowers.map(f => <option key={f.name}>{f.name}</option>)}
-            </select>
-            <input aria-label="Quantity" placeholder="Quantity (e.g. 500 stems)" value={form.qty} onChange={e => setForm({ ...form, qty: e.target.value })} className={input} />
-            <input aria-label="Destination market" placeholder="Destination market (e.g. Dubai, Singapore)" value={form.market} onChange={e => setForm({ ...form, market: e.target.value })} className={input} />
           </div>
-          <button onClick={send} className="btn btn-accent mt-7 w-full"><MessageCircle size={19} /> Send on WhatsApp</button>
+        </div>
+        <div className="min-w-0 rounded-xl border hairline bg-[#f7faf5] p-5 sm:p-8">
+          <p className="text-[13px] font-extrabold uppercase tracking-[.14em] text-leaf">Export enquiry</p>
+          <h2 className="mt-1 text-2xl font-extrabold text-[#222]">Send your enquiry</h2>
+          <p className="mt-2 text-[15px] text-[#555]">Fill this in — it opens WhatsApp with your enquiry ready to send.</p>
+          <div className="mt-6 space-y-4">
+            <div><label htmlFor="c-name" className={label}>Your name</label><input id="c-name" placeholder="Your name" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} className={input} /></div>
+            <div><label htmlFor="c-flower" className={label}>Flower</label><select id="c-flower" value={form.flower} onChange={e => setForm({ ...form, flower: e.target.value })} className={input}>{flowers.map(f => <option key={f.name}>{f.name}</option>)}</select></div>
+            <div><label htmlFor="c-qty" className={label}>Quantity</label><input id="c-qty" placeholder="e.g. 500 stems" value={form.qty} onChange={e => setForm({ ...form, qty: e.target.value })} className={input} /></div>
+            <div><label htmlFor="c-market" className={label}>Destination market</label><input id="c-market" placeholder="e.g. Dubai, Singapore" value={form.market} onChange={e => setForm({ ...form, market: e.target.value })} className={input} /></div>
+          </div>
+          <button onClick={send} className="btn btn-accent mt-6 w-full"><MessageCircle size={19} /> Send on WhatsApp <ArrowRight size={17} className="btn-arrow" /></button>
+          <a href={`tel:+91${PHONE}`} className="btn btn-line mt-3 w-full"><Phone size={18} /> Call +91 {PHONE}</a>
         </div>
       </div>
     </section>
+    <Founder />
+    <CtaBand />
   </main>)
 }
 
 function CtaBand() {
   return (
-    <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:pb-28">
-      <div className="reveal relative overflow-hidden rounded-lg bg-deep px-7 py-12 text-center text-cream sm:px-12 lg:py-20">
-        <img src="/img/hero-roses.webp" alt="" className="absolute inset-0 h-full w-full object-cover opacity-30" loading="lazy" />
-        <div className="absolute inset-0 bg-deep/60" aria-hidden="true" />
+    <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:pb-16">
+      <div className="relative overflow-hidden rounded-xl bg-deep px-6 py-10 text-center text-white sm:px-12 lg:py-14">
+        <img src="/img/hero-roses.webp" alt="" className="absolute inset-0 h-full w-full object-cover opacity-25" loading="lazy" />
+        <div className="absolute inset-0 bg-deep/65" aria-hidden="true" />
         <div className="relative">
-          <p className="eyebrow !text-goldbg">Gulf · Singapore · Malaysia · International</p>
-          <h2 className="font-display mx-auto mt-4 max-w-2xl text-4xl sm:text-6xl">Need fresh flowers for <span className="text-goldbg">your market?</span></h2>
-          <p className="mx-auto mt-5 max-w-xl text-lg text-cream/80">Send the flower, quantity and destination on WhatsApp. We reply during business hours, 9 AM – 7 PM.</p>
-          <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-accent mt-9 w-full sm:w-auto"><MessageCircle size={19} /> WhatsApp +91 {PHONE}</a>
+          <p className="text-[13px] font-extrabold uppercase tracking-[.14em] text-[#ffd98a]">Gulf · Singapore · Malaysia · International</p>
+          <h2 className="mx-auto mt-3 max-w-2xl text-3xl font-extrabold leading-tight sm:text-[42px]">Need fresh flowers for your market?</h2>
+          <p className="mx-auto mt-3 max-w-xl text-white/85">Send the flower, quantity and destination on WhatsApp. We reply during business hours, 9 AM – 7 PM.</p>
+          <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-accent btn-lg mt-7 w-full sm:w-auto"><MessageCircle size={19} /> WhatsApp +91 {PHONE} <ArrowRight size={17} className="btn-arrow" /></a>
         </div>
       </div>
     </section>
