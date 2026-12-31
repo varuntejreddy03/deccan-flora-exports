@@ -82,46 +82,50 @@ export default function App() {
   useReveal(page)
   useEffect(() => {
     const on = () => { setScrollY(window.scrollY); const h = document.documentElement; setProgress(h.scrollHeight > h.clientHeight ? window.scrollY / (h.scrollHeight - h.clientHeight) : 0) }
-    addEventListener('scroll', on, { passive: true }); return () => removeEventListener('scroll', on)
+    const onResize = () => { if (window.innerWidth >= 1024) setMenu(false) }
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenu(false) }
+    on(); addEventListener('scroll', on, { passive: true }); addEventListener('resize', onResize); addEventListener('keydown', onKey)
+    return () => { removeEventListener('scroll', on); removeEventListener('resize', onResize); removeEventListener('keydown', onKey) }
   }, [])
   const go = (p: Page) => { setPage(p); setMenu(false); history.pushState(null, '', p === 'Home' ? '/' : '/' + p.toLowerCase()); window.scrollTo({ top: 0 }) }
 
   return (
     <div className="min-h-screen">
-      {/* announcement strip — Morphera pattern */}
-      <div className="fixed inset-x-0 top-0 z-50">
-        <div className={`overflow-hidden bg-leaf text-white transition-all duration-500 ${scrollY > 80 ? 'max-h-0 opacity-0' : 'max-h-12 opacity-100'}`}>
-          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 text-[11.5px] font-semibold sm:px-6 sm:text-[12.5px]">
-            <span className="flex min-w-0 items-center gap-2"><MapPin size={13} className="shrink-0 text-goldbg" /> <span className="truncate">Kundalahalli Gate, Bengaluru</span></span>
-            <span className="hidden items-center gap-2 md:flex"><Clock size={13} className="text-goldbg" /> Open 9 AM – 7 PM · Sat &amp; Sun available</span>
-            <a href={`tel:+91${PHONE}`} className="flex shrink-0 items-center gap-2 whitespace-nowrap font-bold text-goldbg"><Phone size={13} /> +91 {PHONE}</a>
+      {/* announcement strip */}
+      <div className="bg-leaf text-white">
+        <div className="mx-auto flex min-h-9 max-w-7xl items-center justify-between gap-3 px-4 py-1.5 text-[11.5px] font-semibold sm:px-6 sm:text-[12.5px]">
+          <span className="flex min-w-0 items-center gap-2"><MapPin size={13} className="shrink-0 text-goldbg" /> <span className="truncate">Kundalahalli Gate, Bengaluru</span></span>
+          <span className="hidden items-center gap-2 whitespace-nowrap lg:flex"><Clock size={13} className="text-goldbg" /> Open 9 AM – 7 PM · Sat &amp; Sun available</span>
+          <a href={`tel:+91${PHONE}`} className="flex shrink-0 items-center gap-1.5 whitespace-nowrap font-bold text-goldbg"><Phone size={13} /> +91 {PHONE}</a>
+        </div>
+      </div>
+      <header className={`sticky top-0 z-50 border-b hairline bg-white/95 backdrop-blur-md transition-shadow duration-300 ${scrollY > 8 ? 'shadow-[0_8px_30px_-18px_rgba(23,53,31,.45)]' : ''}`}>
+        <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:min-h-[72px] sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-6">
+          <button onClick={() => go('Home')} aria-label="Deccan Flora Exports home" className="flex min-h-11 min-w-0 shrink items-center justify-self-start py-2">
+            <img src="/img/logo.png" alt="DFX — Deccan Flora Exports" className="h-9 w-auto max-w-[150px] object-contain min-[400px]:max-w-[180px] sm:h-11 sm:max-w-[210px]" />
+          </button>
+          <nav className="hidden items-center justify-center gap-1 lg:flex xl:gap-2" aria-label="Main">
+            {pages.map(p => (
+              <button key={p} onClick={() => go(p)} aria-current={page === p ? 'page' : undefined} className={`nav-link flex min-h-11 items-center whitespace-nowrap rounded-full px-3 text-[15px] font-bold transition xl:px-4 ${page === p ? 'active text-leaf' : 'text-[#222] hover:text-leaf'}`}>{p}</button>
+            ))}
+          </nav>
+          <div className="flex shrink-0 items-center justify-end gap-2 justify-self-end">
+            <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-gold btn-sm hidden whitespace-nowrap md:inline-flex"><MessageCircle size={17} /> Export enquiry</a>
+            <a href={`tel:+91${PHONE}`} aria-label="Call Deccan Flora Exports" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border hairline bg-white text-deep md:hidden"><Phone size={19} /></a>
+            <button onClick={() => setMenu(!menu)} aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} aria-controls="mobile-menu" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-leaf text-white transition hover:bg-[#145c26] lg:hidden">{menu ? <X size={22} /> : <Menu size={22} />}</button>
           </div>
         </div>
-        <header className={`relative border-b hairline backdrop-blur-md transition-all duration-500 ${scrollY > 80 ? 'bg-white shadow-sm' : 'bg-white'}`}>
-          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-            <button onClick={() => go('Home')} aria-label="Deccan Flora Exports home" className="flex min-h-11 shrink-0 items-center">
-              <img src="/img/logo.png" alt="DFX — Deccan Flora Exports" className={`w-auto transition-all duration-500 ${scrollY > 80 ? 'h-8 sm:h-10' : 'h-9 sm:h-12'}`} />
-            </button>
-            <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
-              {pages.map(p => (
-                <button key={p} onClick={() => go(p)} className={`nav-link flex min-h-11 items-center text-[15px] font-bold transition ${page === p ? 'active text-leaf' : 'text-[#222] hover:text-leaf'}`}>{p}</button>
-              ))}
-            </nav>
-            <div className="flex items-center gap-2">
-              <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-gold btn-sm hidden md:inline-flex"><MessageCircle size={17} /> Export enquiry</a>
-              <a href={`tel:+91${PHONE}`} aria-label="Call Deccan Flora Exports" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border hairline bg-white text-deep md:hidden"><Phone size={19} /></a>
-              <button onClick={() => setMenu(!menu)} aria-label="Menu" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-leaf text-white lg:hidden">{menu ? <X /> : <Menu />}</button>
+        {menu && (
+          <nav id="mobile-menu" className="menu-in absolute inset-x-0 top-full max-h-[calc(100dvh-64px)] overflow-y-auto border-b hairline bg-white px-4 pb-4 pt-2 shadow-xl sm:px-6 lg:hidden" aria-label="Mobile">
+            <div className="mx-auto max-w-7xl">
+              {pages.map(p => <button key={p} onClick={() => go(p)} aria-current={page === p ? 'page' : undefined} className={`flex min-h-12 w-full items-center justify-between rounded-xl px-4 text-left text-base font-bold transition ${page === p ? 'bg-[#eef6ee] text-leaf' : 'text-[#222] hover:bg-[#f7faf5]'}`}>{p}{page === p && <span className="h-2 w-2 rounded-full bg-leafbright" />}</button>)}
+              <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-gold mt-3 w-full"><MessageCircle size={18} /> WhatsApp enquiry</a>
+              <a href={`tel:+91${PHONE}`} className="btn btn-line mt-2 w-full md:hidden"><Phone size={18} /> Call +91 {PHONE}</a>
             </div>
-          </div>
-          {menu && (
-            <nav className="menu-in mx-4 mb-3 overflow-hidden rounded-lg border hairline bg-white p-2 shadow-lg lg:hidden" aria-label="Mobile">
-              {pages.map(p => <button key={p} onClick={() => go(p)} className={`block min-h-12 w-full rounded-md px-4 text-left text-base font-bold ${page === p ? 'bg-[#eef6ee] text-leaf' : 'text-[#222]'}`}>{p}</button>)}
-              <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-gold mt-2 w-full"><MessageCircle size={18} /> WhatsApp enquiry</a>
-            </nav>
-          )}
-          <span aria-hidden="true" className="absolute bottom-0 left-0 h-[3px] bg-leafbright transition-[width] duration-150" style={{ width: `${progress * 100}%` }} />
-        </header>
-      </div>
+          </nav>
+        )}
+        <span aria-hidden="true" className="absolute bottom-0 left-0 h-[3px] bg-leafbright transition-[width] duration-150" style={{ width: `${progress * 100}%` }} />
+      </header>
 
       {page === 'Home' && <Home go={go} scrollY={scrollY} />}
       {page === 'About' && <About go={go} />}
@@ -171,7 +175,7 @@ export default function App() {
 function Home({ go }: { go: (p: Page) => void; scrollY: number }) {
   return (<main className="bg-white">
     {/* Banner like reference shop: full-width image banner, simple text */}
-    <section className="pt-[104px] sm:pt-[124px]">
+    <section>
       <div className="relative">
         <img src="/img/hero-roses.webp" alt="Fresh Dutch roses" className="h-[340px] w-full object-cover sm:h-[420px] lg:h-[480px]" />
         <div className="absolute inset-0 bg-black/35" />
@@ -333,7 +337,7 @@ function FlowerCard({ f }: { f: typeof flowers[number]; i: number; dark?: boolea
 
 function PageHero({ kicker, title, sub, img }: { kicker: string; title: string; sub: string; img: string }) {
   return (
-    <section className="relative overflow-hidden pt-[104px] sm:pt-[128px]">
+    <section className="relative overflow-hidden">
       <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 pb-14 pt-8 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:pb-20 lg:pt-12">
         <div>
           <p className="rise eyebrow flex items-center gap-3"><span className="h-px w-10 bg-gold" /> {kicker}</p>
