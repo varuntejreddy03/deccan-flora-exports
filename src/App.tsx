@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight, ArrowUpRight, BadgeCheck, Clock, Flower2, Instagram, Leaf, Mail, MapPin, Menu, MessageCircle, PackageCheck, Phone, Plane, Ruler, Snowflake, Sprout, X, ChevronUp, Search, TrendingUp, CalendarClock, ShieldCheck, Truck } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, BadgeCheck, Clock, Flower2, Instagram, Leaf, Mail, MapPin, Menu, MessageCircle, PackageCheck, Phone, Plane, Ruler, Snowflake, Sprout, X, ChevronUp, CalendarClock, ShieldCheck, Truck } from 'lucide-react'
 
 const PHONE = '8971418182'
 const WA = (msg: string) => `https://wa.me/91${PHONE}?text=${encodeURIComponent(msg)}`
@@ -53,7 +53,6 @@ const categories=[
  {name:'Seasonal Blooms',img:'/img/seasonal.webp',label:'Enquire now'},
  {name:'Export Packing',img:'/img/packing.webp',label:'See process'},
 ]
-const trending=['Dutch roses for Gulf','Lotus for Singapore','Jasmine export','Seasonal blooms','Roses for Malaysia']
 const supplyPlans=[
  {name:'Weekly supply enquiry',note:'For buyers who need fresh flowers every week. Share flower, quantity and destination.'},
  {name:'Monthly supply enquiry',note:'Plan regular monthly shipments from Bengaluru with cold-chain packing.'},
@@ -214,10 +213,6 @@ function Home({ go }: { go: (p: Page) => void; scrollY: number }) {
               <a href={WA(`Hello Deccan Flora Exports, I want a ${p.name.toLowerCase()}. Flower: ___, Quantity: ___, Destination market: ___`)} target="_blank" rel="noreferrer" className="btn btn-gold mt-4 w-full">Enquire Now</a>
             </article>
           ))}
-        </div>
-        <div className="mt-8 flex flex-wrap items-center gap-2">
-          <span className="mr-1 text-lg font-extrabold text-[#222]">Search Trending</span>
-          {trending.map(t=><a key={t} href={WA(`Hello Deccan Flora Exports, I want to enquire about ${t}. Quantity: ___, Destination market: ___`)} target="_blank" rel="noreferrer" className="chip">{t}</a>)}
         </div>
       </div>
     </section>
