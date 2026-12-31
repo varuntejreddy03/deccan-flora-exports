@@ -6,3 +6,5 @@ Hero: editorial split — ivory text panel, arch-cropped rose photograph, market
 Pages: Home / Flowers / Process / Export / Contact. WhatsApp +91 89714 18182 enquiry with prefilled flower/market/quantity.
 Images: licensed Unsplash/Pexels illustrative, visually verified; lotus/jasmine text-led until client photos. No invented stats/prices/testimonials.
 Credit: WebMark only.
+
+Update 2026-12-31: Client asked for floriafresh.com as inspiration. Adapted shop structure only (banner hero, category tiles, regular-supply enquiry cards, trending enquiry chips, product-style flower cards with price-on-enquiry, seasonal banner, trust row). No Floria content/images/prices/cart copied; no invented prices — enquiry via WhatsApp. Proven Marcellus+Manrope cream/deep/gold system kept.
