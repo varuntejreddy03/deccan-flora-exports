@@ -91,32 +91,32 @@ export default function App() {
     <div className="min-h-screen">
       {/* announcement strip — Morphera pattern */}
       <div className="fixed inset-x-0 top-0 z-50">
-        <div className={`overflow-hidden bg-deep text-cream transition-all duration-500 ${scrollY > 80 ? 'max-h-0 opacity-0' : 'max-h-12 opacity-100'}`}>
+        <div className={`overflow-hidden bg-leaf text-white transition-all duration-500 ${scrollY > 80 ? 'max-h-0 opacity-0' : 'max-h-12 opacity-100'}`}>
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 text-[11.5px] font-semibold sm:px-6 sm:text-[12.5px]">
             <span className="flex min-w-0 items-center gap-2"><MapPin size={13} className="shrink-0 text-goldbg" /> <span className="truncate">Kundalahalli Gate, Bengaluru</span></span>
             <span className="hidden items-center gap-2 md:flex"><Clock size={13} className="text-goldbg" /> Open 9 AM – 7 PM · Sat &amp; Sun available</span>
             <a href={`tel:+91${PHONE}`} className="flex shrink-0 items-center gap-2 whitespace-nowrap font-bold text-goldbg"><Phone size={13} /> +91 {PHONE}</a>
           </div>
         </div>
-        <header className={`relative border-b hairline backdrop-blur-md transition-all duration-500 ${scrollY > 80 ? 'bg-cream/95 shadow-[0_12px_28px_-20px_rgba(23,53,31,0.35)]' : 'bg-cream/90'}`}>
+        <header className={`relative border-b hairline backdrop-blur-md transition-all duration-500 ${scrollY > 80 ? 'bg-white shadow-sm' : 'bg-white'}`}>
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
             <button onClick={() => go('Home')} aria-label="Deccan Flora Exports home" className="flex min-h-11 shrink-0 items-center">
               <img src="/img/logo.png" alt="DFX — Deccan Flora Exports" className={`w-auto transition-all duration-500 ${scrollY > 80 ? 'h-8 sm:h-10' : 'h-9 sm:h-12'}`} />
             </button>
-            <nav className="hidden items-center gap-1.5 rounded-full border hairline bg-milk/70 p-1.5 lg:flex" aria-label="Main">
+            <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
               {pages.map(p => (
-                <button key={p} onClick={() => go(p)} className={`nav-link min-h-11 rounded-full px-4 text-[13px] font-bold uppercase tracking-[0.16em] transition ${page === p ? 'active bg-deep text-goldbg shadow-lg' : 'text-ink hover:bg-sand hover:text-deep'}`}>{p}</button>
+                <button key={p} onClick={() => go(p)} className={`nav-link flex min-h-11 items-center text-[15px] font-bold transition ${page === p ? 'active text-leaf' : 'text-[#222] hover:text-leaf'}`}>{p}</button>
               ))}
             </nav>
             <div className="flex items-center gap-2">
-              <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-gold hidden min-h-11 px-6 md:inline-flex"><MessageCircle size={17} /> Export enquiry</a>
-              <a href={`tel:+91${PHONE}`} aria-label="Call Deccan Flora Exports" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border hairline bg-milk text-deep md:hidden"><Phone size={19} /></a>
-              <button onClick={() => setMenu(!menu)} aria-label="Menu" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-deep text-cream lg:hidden">{menu ? <X /> : <Menu />}</button>
+              <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-gold hidden min-h-11 px-5 md:inline-flex"><MessageCircle size={17} /> Export enquiry</a>
+              <a href={`tel:+91${PHONE}`} aria-label="Call Deccan Flora Exports" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border hairline bg-white text-deep md:hidden"><Phone size={19} /></a>
+              <button onClick={() => setMenu(!menu)} aria-label="Menu" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-leaf text-white lg:hidden">{menu ? <X /> : <Menu />}</button>
             </div>
           </div>
           {menu && (
-            <nav className="menu-in mx-4 mb-3 overflow-hidden rounded-3xl bg-deep p-2 shadow-2xl lg:hidden" aria-label="Mobile">
-              {pages.map(p => <button key={p} onClick={() => go(p)} className={`block min-h-12 w-full rounded-2xl px-4 text-left font-display text-xl ${page === p ? 'bg-goldbg text-deep' : 'text-cream'}`}>{p}</button>)}
+            <nav className="menu-in mx-4 mb-3 overflow-hidden rounded-lg border hairline bg-white p-2 shadow-lg lg:hidden" aria-label="Mobile">
+              {pages.map(p => <button key={p} onClick={() => go(p)} className={`block min-h-12 w-full rounded-md px-4 text-left text-base font-bold ${page === p ? 'bg-[#eef6ee] text-leaf' : 'text-[#222]'}`}>{p}</button>)}
               <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-gold mt-2 w-full"><MessageCircle size={18} /> WhatsApp enquiry</a>
             </nav>
           )}
@@ -168,222 +168,156 @@ export default function App() {
   )
 }
 
-function Home({ go, scrollY }: { go: (p: Page) => void; scrollY: number }) {
-  return (<main>
-    {/* HERO banner — Floria-inspired shop banner, adapted for export enquiry */}
-    <section className="pt-[104px] sm:pt-[128px]">
-      <div className="relative overflow-hidden">
-        <img src="/img/hero-roses.webp" alt="Fresh Dutch roses" className="h-[640px] w-full object-cover sm:h-[560px] lg:h-[620px]" style={{transform:`scale(1.08) translateY(${Math.min(scrollY*0.05,30)}px)`}} />
-        <div className="absolute inset-0 bg-gradient-to-r from-deep/90 via-deep/55 to-transparent" />
+function Home({ go }: { go: (p: Page) => void; scrollY: number }) {
+  return (<main className="bg-white">
+    {/* Banner like reference shop: full-width image banner, simple text */}
+    <section className="pt-[104px] sm:pt-[124px]">
+      <div className="relative">
+        <img src="/img/hero-roses.webp" alt="Fresh Dutch roses" className="h-[340px] w-full object-cover sm:h-[420px] lg:h-[480px]" />
+        <div className="absolute inset-0 bg-black/35" />
         <div className="absolute inset-0 mx-auto flex max-w-7xl items-center px-4 sm:px-6">
-          <div className="max-w-2xl text-cream">
-            <p className="rise eyebrow !text-goldbg">Deccan Flora Exports · Bengaluru</p>
-            <h1 className="rise rise-1 font-display mt-4 text-[42px] leading-[1.05] min-[400px]:text-6xl lg:text-7xl">Fresh cut flowers,<br/>flown from <span className="text-goldbg">the Deccan.</span></h1>
-            <p className="rise rise-2 mt-5 max-w-xl text-lg text-cream/85">Dutch roses, lotus, jasmine and seasonal blooms — harvested fresh, graded, pre-cooled and packed for air shipment to the Gulf, Singapore, Malaysia and beyond.</p>
-            <div className="rise rise-3 mt-8 flex flex-col gap-3 sm:flex-row">
-              <button onClick={()=>go('Flowers')} className="btn btn-gold w-full sm:w-auto">Shop flowers <ArrowRight size={18}/></button>
-              <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn w-full border border-cream/60 text-cream sm:w-auto"><MessageCircle size={18}/> Export enquiry</a>
-            </div>
-            <div className="rise rise-4 mt-8 flex flex-wrap gap-2 text-[12px] font-bold uppercase tracking-[0.14em]">
-              {['Cold-chain packed','9 AM – 7 PM','Sat & Sun available'].map(t=><span key={t} className="rounded-full bg-cream/15 px-4 py-2 backdrop-blur">{t}</span>)}
+          <div className="max-w-xl text-white">
+            <p className="text-sm font-bold uppercase tracking-wide text-[#ffd98a]">Deccan Flora Exports · Bengaluru</p>
+            <h1 className="mt-2 text-4xl font-extrabold leading-tight sm:text-5xl">Fresh Cut Flowers for Export</h1>
+            <p className="mt-3 text-base sm:text-lg">Dutch roses, lotus, jasmine and seasonal blooms — packed cold for air shipment to Gulf, Singapore and Malaysia.</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <button onClick={()=>go('Flowers')} className="btn btn-gold">Shop Flowers</button>
+              <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn bg-white text-[#17351f]">Export Enquiry</a>
             </div>
           </div>
         </div>
-        <div className="absolute bottom-5 left-1/2 flex -translate-x-1/2 gap-2" aria-hidden="true"><span className="h-2 w-8 rounded-full bg-goldbg"/><span className="h-2 w-2 rounded-full bg-cream/60"/><span className="h-2 w-2 rounded-full bg-cream/60"/></div>
       </div>
-      {/* Category tiles — like Floria category row */}
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-20">
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
-          {categories.map((c,i)=>(
-            <button key={c.name} onClick={()=>go(c.name==='Export Packing'?'Process':'Flowers')} className={`reveal group relative overflow-hidden rounded-[24px] text-left shadow-md ${i===4?'col-span-2 lg:col-span-1':''}`} style={{transitionDelay:`${i*60}ms`}}>
-              <img src={c.img} alt={c.name} loading="lazy" className="h-44 w-full object-cover transition duration-700 group-hover:scale-110 sm:h-52"/>
-              <span className="absolute inset-0 bg-gradient-to-t from-deep/90 via-deep/20 to-transparent"/>
-              <span className="absolute inset-x-0 bottom-0 p-4 text-cream"><span className="font-display block text-xl leading-tight sm:text-2xl">{c.name}</span><span className="mt-1 flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.18em] text-goldbg">{c.label} <ArrowRight size={13}/></span></span>
+
+      {/* Category tiles */}
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
+          {categories.map(c=>(
+            <button key={c.name} onClick={()=>go(c.name==='Export Packing'?'Process':'Flowers')} className="group text-center">
+              <span className="block overflow-hidden rounded-lg"><img src={c.img} alt={c.name} loading="lazy" className="aspect-[4/3] w-full object-cover transition group-hover:scale-105"/></span>
+              <span className="mt-3 block text-base font-bold text-[#222]">{c.name}</span>
+              <span className="mt-0.5 block text-xs font-extrabold uppercase tracking-widest text-leaf">Shop Now</span>
             </button>
           ))}
         </div>
       </div>
-      {/* Regular supply — subscription-style cards, enquiry only, no invented prices */}
-      <div className="mx-auto max-w-7xl px-4 pb-4 sm:px-6">
-        <div className="reveal flex flex-wrap items-end justify-between gap-3">
-          <div><Kicker>Regular supply</Kicker><h2 className="font-display mt-2 text-3xl text-deep sm:text-5xl">Need flowers on a regular schedule?</h2></div>
-          <a href={ENQUIRY} target="_blank" rel="noreferrer" className="flex min-h-11 items-center gap-1 font-bold text-leaf">Ask on WhatsApp <ArrowUpRight size={18}/></a>
-        </div>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {supplyPlans.map((p,i)=>(
-            <article key={p.name} className="reveal card-lift rounded-[28px] border hairline bg-milk p-6 shadow-sm" style={{transitionDelay:`${i*70}ms`}}>
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-deep text-goldbg"><CalendarClock size={24}/></span>
-              <p className="mt-4 text-[11px] font-bold uppercase tracking-[0.18em] text-leaf">Export supply</p>
-              <h3 className="font-display mt-1 text-2xl text-deep">{p.name}</h3>
-              <p className="mt-2 leading-relaxed text-ink">{p.note}</p>
-              <p className="mt-4 font-display text-xl text-goldbright">Price on enquiry</p>
-              <a href={WA(`Hello Deccan Flora Exports, I want a ${p.name.toLowerCase()}. Flower: ___, Quantity: ___, Destination market: ___`)} target="_blank" rel="noreferrer" className="btn btn-gold mt-4 w-full">Enquire now</a>
+
+      {/* Regular supply */}
+      <div className="mx-auto max-w-7xl px-4 pb-10 sm:px-6">
+        <h2 className="text-2xl font-extrabold text-[#222] sm:text-3xl">Regular Supply Enquiry</h2>
+        <div className="mt-5 grid gap-4 md:grid-cols-3">
+          {supplyPlans.map(p=>(
+            <article key={p.name} className="rounded-lg border hairline bg-white p-5">
+              <p className="text-xs font-bold uppercase tracking-wide text-[#777]">Export Supply</p>
+              <h3 className="mt-1 text-lg font-extrabold text-[#222]">{p.name}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-[#555]">{p.note}</p>
+              <p className="mt-3 font-extrabold text-leaf">Price on enquiry</p>
+              <a href={WA(`Hello Deccan Flora Exports, I want a ${p.name.toLowerCase()}. Flower: ___, Quantity: ___, Destination market: ___`)} target="_blank" rel="noreferrer" className="btn btn-gold mt-4 w-full">Enquire Now</a>
             </article>
           ))}
         </div>
-        {/* Trending searches */}
-        <div className="reveal mt-10 flex flex-wrap items-center gap-2.5">
-          <span className="flex items-center gap-2 font-display text-2xl text-deep"><TrendingUp size={22} className="text-goldbright"/> Trending enquiries</span>
-          {trending.map(t=><a key={t} href={WA(`Hello Deccan Flora Exports, I want to enquire about ${t}. Quantity: ___, Destination market: ___`)} target="_blank" rel="noreferrer" className="flex min-h-11 items-center gap-2 rounded-full border hairline bg-milk px-4 font-semibold text-deep transition hover:bg-deep hover:text-cream"><Search size={15}/>{t}</a>)}
+        <div className="mt-8 flex flex-wrap items-center gap-2">
+          <span className="mr-1 text-lg font-extrabold text-[#222]">Search Trending</span>
+          {trending.map(t=><a key={t} href={WA(`Hello Deccan Flora Exports, I want to enquire about ${t}. Quantity: ___, Destination market: ___`)} target="_blank" rel="noreferrer" className="flex min-h-10 items-center rounded-full bg-[#f1f5ef] px-4 text-sm font-semibold text-[#333] hover:bg-leaf hover:text-white">{t}</a>)}
         </div>
       </div>
     </section>
 
-    {/* INTRO */}
-    <section className="relative overflow-hidden bg-sand py-24 lg:py-36">
-      <div className="relative mx-auto grid max-w-7xl items-center gap-16 px-4 sm:px-6 lg:grid-cols-2">
-        <div className="reveal-l">
-          <Kicker>Who we are</Kicker>
-          <h2 className="font-display mt-4 text-4xl leading-[1.08] text-deep sm:text-6xl">A cold chain that starts <span className="text-goldbright">in the greenhouse.</span></h2>
-          <p className="mt-6 text-lg leading-relaxed text-ink">Deccan Flora Exports is a Bengaluru-based exporter of fresh cut flowers from the Deccan region of Karnataka. We supply export-grade Dutch roses, lotus, jasmine and seasonal blooms to international markets.</p>
-          <p className="mt-4 text-lg leading-relaxed text-ink">Our process is cold-chain driven: harvest in the greenhouse, pre-cooling in water, sorting by stem length, deleafing, bundling in sleeves, then export packing in corrugated boxes with stem count and weight labelled.</p>
-          <div className="mt-8 grid gap-3 sm:grid-cols-2">
-            {['Greenhouse harvest', 'Pre-cooling in water', 'Graded by stem length', 'Labelled export boxes'].map(t => (
-              <span key={t} className="flex items-center gap-2.5 rounded-2xl border hairline bg-milk px-4 py-3 font-bold text-deep"><BadgeCheck size={19} className="shrink-0 text-goldbright" /> {t}</span>
-            ))}
-          </div>
-          <button onClick={() => go('Process')} className="btn btn-ink mt-9 w-full sm:w-auto">How we pack <ArrowRight size={18} className="text-goldbg" /></button>
-        </div>
-        <div className="reveal-r relative">
-          <div className="grid grid-cols-2 gap-4">
-            <div className="img-zoom overflow-hidden rounded-t-[999px] rounded-b-[24px] shadow-xl"><img src="/img/greenhouse.webp" alt="Greenhouse rows of flowers" className="h-80 w-full object-cover sm:h-[26rem]" loading="lazy" /></div>
-            <div className="img-zoom mt-12 overflow-hidden rounded-[24px] shadow-xl"><img src="/img/lotus.webp" alt="Pink lotus flower" className="h-80 w-full object-cover sm:h-[26rem]" loading="lazy" /></div>
-          </div>
-          <div className="floaty absolute -bottom-5 left-1/2 w-max max-w-[92vw] -translate-x-1/2 rounded-full bg-deep px-6 py-3 text-center font-display text-base text-cream shadow-2xl sm:text-lg">
-            Dutch roses · Lotus · Jasmine · Seasonal
-          </div>
+    {/* Fresh flowers product grid */}
+    <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+      <div className="flex items-center justify-between gap-4">
+        <h2 className="text-2xl font-extrabold text-[#222] sm:text-3xl">Fresh Flowers</h2>
+        <button onClick={()=>go('Flowers')} className="min-h-11 text-sm font-extrabold uppercase tracking-wide text-leaf">View All</button>
+      </div>
+      <div className="mt-5 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {flowers.map((f,i)=><FlowerCard key={f.name} f={f} i={i} />)}
+      </div>
+    </section>
+
+    {/* Seasonal banner */}
+    <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+      <div className="grid overflow-hidden rounded-lg bg-[#f1f5ef] lg:grid-cols-2">
+        <img src="/img/seasonal-yellow.webp" alt="Seasonal blooms" loading="lazy" className="h-56 w-full object-cover lg:h-full"/>
+        <div className="p-6 sm:p-10">
+          <p className="text-sm font-extrabold uppercase tracking-wide text-leaf">Seasonal Availability</p>
+          <h2 className="mt-2 text-3xl font-extrabold text-[#222]">Fresh Seasonal Blooms</h2>
+          <p className="mt-3 text-[#555]">Tell us your market and dates. We will confirm what is in harvest and how it will be packed for air shipment.</p>
+          <a href={WA('Hello Deccan Flora Exports, I want to enquire about seasonal blooms. Quantity: ___, Destination market: ___, Date: ___')} target="_blank" rel="noreferrer" className="btn btn-gold mt-6">Shop Now</a>
         </div>
       </div>
     </section>
 
-    {/* FLOWERS — deep colour-block (Balaji rhythm) */}
-    <section className="relative overflow-hidden bg-deep py-20 text-cream lg:py-28">
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="reveal flex flex-wrap items-end justify-between gap-4">
-          <div><Kicker light>Our flowers</Kicker>
-            <h2 className="font-display mt-3 text-4xl sm:text-6xl">Fresh flowers</h2></div>
-          <button onClick={() => go('Flowers')} className="flex min-h-11 items-center gap-1 font-bold text-goldbg hover:text-cream">View all <ArrowUpRight size={18} /></button>
-        </div>
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {flowers.map((f, i) => <FlowerCard key={f.name} f={f} i={i} dark />)}
-        </div>
+    {/* Export packing grid */}
+    <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+      <div className="flex items-center justify-between gap-4">
+        <h2 className="text-2xl font-extrabold text-[#222] sm:text-3xl">Export Packing</h2>
+        <button onClick={()=>go('Process')} className="min-h-11 text-sm font-extrabold uppercase tracking-wide text-leaf">View All</button>
+      </div>
+      <div className="mt-5 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {steps.slice(0,4).map(s=>(
+          <article key={s.title} className="overflow-hidden rounded-lg border hairline bg-white">
+            <img src={s.img} alt={s.title} loading="lazy" className="aspect-square w-full object-cover"/>
+            <div className="p-4"><p className="text-xs font-bold uppercase tracking-wide text-[#777]">Cold Chain</p>
+            <h3 className="mt-1 font-extrabold text-[#222]">{s.title}</h3>
+            <p className="mt-1 line-clamp-2 text-sm text-[#555]">{s.text}</p>
+            <button onClick={()=>go('Process')} className="btn btn-gold mt-4 w-full">See Process</button></div>
+          </article>
+        ))}
       </div>
     </section>
 
-    {/* PROCESS */}
-    <section className="relative overflow-hidden py-24 lg:py-36">
+    {/* Why / markets simple */}
+    <section className="bg-[#f7f7f7] py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="reveal mx-auto max-w-3xl text-center">
-          <p className="eyebrow flex items-center justify-center gap-3"><span className="h-px w-10 bg-gold" /> Harvest to airport <span className="h-px w-10 bg-gold" /></p>
-          <h2 className="font-display mt-4 text-4xl text-deep sm:text-6xl">Six steps, one <span className="text-goldbright">unbroken cold chain.</span></h2>
-        </div>
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {steps.map((s, i) => <StepCard key={s.title} s={s} i={i} />)}
-        </div>
-      </div>
-    </section>
-
-    {/* JOURNEY IN PICTURES */}
-    <section className="relative overflow-hidden pb-20 lg:pb-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="reveal flex flex-wrap items-end justify-between gap-4">
-          <div><Kicker>Harvest to airport</Kicker>
-            <h2 className="font-display mt-3 text-4xl text-deep sm:text-5xl">The journey, <span className="text-goldbright">in pictures.</span></h2></div>
-          <button onClick={() => go('Process')} className="flex min-h-11 items-center gap-1 font-bold text-leaf hover:text-deep">See the process <ArrowUpRight size={18} /></button>
-        </div>
-        <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-          {[['/img/greenhouse-2.webp','01 · Greenhouse harvest'],['/img/packing.webp','02 · Deleafing & packing'],['/img/rose-handling.webp','03 · Bundling roses'],['/img/air-shipment.webp','04 · Air shipment']].map(([src,label],i) => (
-            <figure key={label} className={`img-reveal img-zoom group relative overflow-hidden shadow-lg ${i % 2 ? 'mt-6 rounded-[24px] sm:mt-10' : 'rounded-t-[999px] rounded-b-[24px]'}`} style={{ transitionDelay: `${i * 90}ms` }}>
-              <img src={src} alt={label} loading="lazy" className="h-64 w-full object-cover transition duration-700 group-hover:scale-110 sm:h-80" />
-              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-deep/90 to-transparent px-4 pb-4 pt-12 font-display text-base text-cream sm:text-lg">{label}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    {/* WHY + MARKETS */}
-    <section className="relative overflow-hidden bg-deep py-20 text-cream lg:py-28">
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="reveal max-w-3xl">
-          <Kicker light>Why Deccan Flora</Kicker>
-          <h2 className="font-display mt-4 text-4xl sm:text-6xl">Freshness, packed <span className="text-goldbg">like it matters.</span></h2>
-        </div>
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {why.map((w, i) => (
-            <div key={w.title} className="reveal card-lift rounded-[28px] border border-cream/15 bg-cream/[0.04] p-7" style={{ transitionDelay: `${i * 60}ms` }}>
-              <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-goldbg text-deep"><w.icon size={27} /></span>
-              <h3 className="font-display mt-5 text-2xl">{w.title}</h3>
-              <p className="mt-2 leading-relaxed text-cream/70">{w.text}</p>
+        <h2 className="text-2xl font-extrabold text-[#222] sm:text-3xl">Why Deccan Flora Exports</h2>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {why.map(w=>(
+            <div key={w.title} className="rounded-lg bg-white p-5">
+              <w.icon size={28} className="text-leaf"/>
+              <h3 className="mt-3 font-extrabold text-[#222]">{w.title}</h3>
+              <p className="mt-1 text-[15px] text-[#555]">{w.text}</p>
             </div>
           ))}
         </div>
-        <div className="reveal mt-14 rounded-[32px] border border-cream/15 bg-cream/[0.04] px-7 py-10 sm:px-12">
-          <p className="eyebrow !text-goldbg">Bengaluru → your market</p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            {markets.map(m => <span key={m} className="flex items-center gap-2 rounded-full bg-cream px-5 py-2.5 font-display text-xl text-deep"><Plane size={17} className="text-goldbright" /> {m}</span>)}
-          </div>
-          <p className="mt-6 max-w-2xl text-lg text-cream/75">Packed for air shipment from Bengaluru, Karnataka — send us your destination market and dates on WhatsApp.</p>
+        <div className="mt-6 flex flex-wrap gap-2">
+          {markets.map(m=><span key={m} className="rounded-full bg-white px-4 py-2 text-sm font-bold text-[#333]">✈ {m}</span>)}
         </div>
       </div>
     </section>
 
-    {/* GALLERY */}
-    <section className="overflow-hidden bg-sand py-20 lg:py-28">
-      <div className="reveal mx-auto max-w-7xl px-4 sm:px-6">
-        <Kicker>From the Deccan</Kicker>
-        <h2 className="font-display mt-3 text-4xl text-deep sm:text-5xl">Colour that <span className="text-goldbright">travels well.</span></h2>
-      </div>
-      <div className="gallery-scroll mt-10 flex snap-x gap-4 overflow-x-auto px-4 pb-4 sm:px-6 [scrollbar-width:none]">
-        {gallery.map(([src, label], i) => (
-          <figure key={src} className={`img-zoom reveal group relative shrink-0 snap-start overflow-hidden shadow-lg ${i % 2 ? 'mt-8 rounded-[24px]' : 'rounded-t-[999px] rounded-b-[24px]'}`} style={{ transitionDelay: `${(i % 5) * 60}ms` }}>
-            <img src={src} alt={label} loading="lazy" className="h-72 w-56 object-cover transition duration-700 group-hover:scale-110 sm:h-80 sm:w-64" />
-            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-deep/90 to-transparent px-4 pb-4 pt-12 font-display text-lg text-cream">{label}</figcaption>
+    {/* Gallery */}
+    <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+      <h2 className="text-2xl font-extrabold text-[#222] sm:text-3xl">Flower Gallery</h2>
+      <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        {gallery.slice(0,10).map(([src,label])=>(
+          <figure key={src} className="overflow-hidden rounded-lg">
+            <img src={src} alt={label} loading="lazy" className="aspect-square w-full object-cover"/>
+            <figcaption className="py-2 text-center text-sm font-bold text-[#333]">{label}</figcaption>
           </figure>
         ))}
       </div>
-      <p className="mx-auto mt-2 max-w-7xl px-4 text-sm font-bold uppercase tracking-[0.18em] text-ink sm:px-6">Scroll sideways →</p>
     </section>
 
-    {/* Seasonal banner — deal-of-the-day style, no invented offer */}
-    <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
-      <div className="reveal grid overflow-hidden rounded-[32px] bg-deep text-cream shadow-xl lg:grid-cols-2">
-        <div className="img-zoom relative min-h-64"><img src="/img/seasonal-yellow.webp" alt="Seasonal blooms" loading="lazy" className="absolute inset-0 h-full w-full object-cover"/></div>
-        <div className="p-8 sm:p-12">
-          <p className="eyebrow !text-goldbg">Seasonal availability</p>
-          <h2 className="font-display mt-3 text-4xl sm:text-5xl">Fresh seasonal blooms, as harvest comes.</h2>
-          <p className="mt-4 text-lg text-cream/75">Tell us your market and dates. We will confirm what is in harvest and how it will be packed for air shipment.</p>
-          <a href={WA('Hello Deccan Flora Exports, I want to enquire about seasonal blooms. Quantity: ___, Destination market: ___, Date: ___')} target="_blank" rel="noreferrer" className="btn btn-gold mt-7 w-full sm:w-auto">Check availability <ArrowRight size={18}/></a>
-        </div>
-      </div>
-      {/* Trust row */}
-      <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {[{icon:Snowflake,t:'Unbroken cold chain',d:'Pre-cooling from harvest'},{icon:PackageCheck,t:'Labelled export boxes',d:'Stem count & weight marked'},{icon:Truck,t:'Packed for air shipment',d:'Gulf · Singapore · Malaysia'},{icon:ShieldCheck,t:'Direct exporter',d:'Talk on WhatsApp, 9 AM – 7 PM'}].map((x,i)=>(
-          <div key={x.t} className="reveal flex gap-3 rounded-[24px] border hairline bg-milk p-5" style={{transitionDelay:`${i*60}ms`}}>
-            <x.icon size={28} className="shrink-0 text-goldbright"/><div><p className="font-display text-lg leading-tight text-deep">{x.t}</p><p className="mt-1 text-sm text-ink">{x.d}</p></div>
-          </div>
+    {/* Trust row */}
+    <section className="border-y hairline">
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-8 text-center sm:px-6 lg:grid-cols-4">
+        {[{icon:Snowflake,t:'Cold Chain',d:'Pre-cooling from harvest'},{icon:PackageCheck,t:'Export Packing',d:'Labelled boxes, stem count & weight'},{icon:Truck,t:'Air Shipment',d:'Gulf · Singapore · Malaysia'},{icon:ShieldCheck,t:'Direct Exporter',d:'WhatsApp 9 AM – 7 PM'}].map(x=>(
+          <div key={x.t}><x.icon size={34} className="mx-auto text-leaf"/><p className="mt-2 font-extrabold text-[#222]">{x.t}</p><p className="mt-1 text-sm text-[#666]">{x.d}</p></div>
         ))}
       </div>
     </section>
 
     {/* FAQ */}
-    <section className="mx-auto max-w-5xl px-4 pb-20 sm:px-6 lg:pb-28">
-      <div className="reveal text-center">
-        <p className="eyebrow flex items-center justify-center gap-3"><span className="h-px w-10 bg-gold" /> Buyer questions <span className="h-px w-10 bg-gold" /></p>
-        <h2 className="font-display mt-4 text-4xl text-deep sm:text-5xl">Before you enquire</h2>
-      </div>
-      <div className="mt-10 space-y-3">
-        {faqs.map((f, i) => (
-          <details key={f.q} className="reveal group rounded-3xl border hairline bg-milk px-6 py-5 open:shadow-lg" style={{ transitionDelay: `${i * 50}ms` }}>
-            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 font-display text-xl sm:text-[22px] text-deep">
-              {f.q}<span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-goldbg text-deep transition group-open:rotate-45"><ArrowUpRight size={18} /></span>
-            </summary>
-            <p className="mt-3 leading-relaxed text-ink">{f.a}</p>
+    <section className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+      <h2 className="text-2xl font-extrabold text-[#222] sm:text-3xl">Buyer Questions</h2>
+      <div className="mt-5 divide-y divide-[#e5e5e5] border-y hairline">
+        {faqs.map(f=>(
+          <details key={f.q} className="group py-4">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-bold text-[#222]">{f.q}<span className="text-leaf">+</span></summary>
+            <p className="mt-2 text-[#555]">{f.a}</p>
           </details>
         ))}
       </div>
     </section>
-
     <CtaBand />
   </main>)
 }
@@ -404,24 +338,16 @@ function StepCard({ s, i }: { s: typeof steps[number]; i: number }) {
   )
 }
 
-function FlowerCard({ f, i, dark = false }: { f: typeof flowers[number]; i: number; dark?: boolean }) {
+function FlowerCard({ f }: { f: typeof flowers[number]; i: number; dark?: boolean }) {
   return (
-    <article className={`reveal card-lift group overflow-hidden rounded-[28px] ${dark ? 'border border-cream/15 bg-cream/[0.04]' : 'border hairline bg-milk shadow-sm'}`} style={{ transitionDelay: `${i * 70}ms` }}>
-      {f.img
-        ? <div className="img-zoom relative aspect-square overflow-hidden"><img src={f.img} alt={f.name} loading="lazy" className="h-full w-full object-cover" />
-            <span className="absolute left-4 top-4 rounded-full bg-cream px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-deep">{f.tag}</span></div>
-        : <div className="relative flex h-64 flex-col items-center justify-center gap-3 bg-sand text-deep">
-            <Flower2 size={54} className="text-goldbright" /><span className="font-display text-3xl">{f.name}</span>
-            <span className="absolute left-4 top-4 rounded-full bg-cream px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-deep">{f.tag}</span></div>}
-      <div className="p-6">
-        <h3 className={`font-display text-[30px] ${dark ? 'text-cream' : 'text-deep'}`}>{f.name}</h3>
-        <p className={`mt-2 leading-relaxed ${dark ? 'text-cream/70' : 'text-ink'}`}>{f.note}</p>
-        <ul className="mt-4 space-y-1.5">
-          {f.points.map(p => <li key={p} className={`flex items-center gap-2 text-sm font-bold ${dark ? 'text-cream/85' : 'text-deep'}`}><BadgeCheck size={16} className="shrink-0 text-goldbright" /> {p}</li>)}
-        </ul>
-        <p className={`mt-5 font-display text-xl ${dark?'text-goldbg':'text-goldbright'}`}>Price on enquiry</p>
-        <a href={WA(`Hello Deccan Flora Exports, I want to enquire about ${f.name} for export. Quantity: ___, Destination market: ___`)} target="_blank" rel="noreferrer"
-          className="btn btn-gold mt-3 w-full">Enquire now <ArrowRight size={17} /></a>
+    <article className="overflow-hidden rounded-lg border hairline bg-white">
+      <div className="relative"><img src={f.img} alt={f.name} loading="lazy" className="aspect-square w-full object-cover" /></div>
+      <div className="p-4">
+        <p className="text-xs font-bold uppercase tracking-wide text-[#888]">{f.tag}</p>
+        <h3 className="mt-1 text-base font-extrabold leading-snug text-[#222] sm:text-lg">{f.name}</h3>
+        <p className="mt-1 hidden text-sm text-[#666] sm:block">{f.note}</p>
+        <p className="mt-2 font-extrabold text-leaf">Price on enquiry</p>
+        <a href={WA(`Hello Deccan Flora Exports, I want to enquire about ${f.name} for export. Quantity: ___, Destination market: ___`)} target="_blank" rel="noreferrer" className="btn btn-gold mt-3 w-full">Enquire Now</a>
       </div>
     </article>
   )
@@ -437,7 +363,7 @@ function PageHero({ kicker, title, sub, img }: { kicker: string; title: string; 
           <p className="rise rise-2 mt-5 max-w-2xl text-lg leading-relaxed text-ink">{sub}</p>
           <div className="rise rise-3 mt-8 h-[3px] w-32 rounded-full bg-gold" />
         </div>
-        <div className="rise rise-2 img-zoom mx-auto w-full max-w-[440px] overflow-hidden rounded-t-[999px] rounded-b-[28px] shadow-2xl shadow-brown/25">
+        <div className="rise rise-2 img-zoom mx-auto w-full max-w-[440px] overflow-hidden rounded-lg">
           <img src={img} alt="" className="aspect-[4/3] w-full object-cover lg:aspect-[4/5]" />
         </div>
       </div>
@@ -522,7 +448,7 @@ function ExportPage() {
           </ul>
           <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-gold mt-8 w-full sm:w-auto"><MessageCircle size={19} /> Start on WhatsApp</a>
         </div>
-        <div className="reveal-r img-zoom overflow-hidden rounded-t-[999px] rounded-b-[32px] shadow-2xl">
+        <div className="reveal-r img-zoom overflow-hidden rounded-lg">
           <img src="/img/rose-handling.webp" alt="Fresh roses being bundled for export" className="h-full min-h-[26rem] w-full object-cover" loading="lazy" />
         </div>
       </div>
@@ -574,7 +500,7 @@ function Contact() {
 function CtaBand() {
   return (
     <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:pb-28">
-      <div className="reveal relative overflow-hidden rounded-[36px] bg-deep px-7 py-16 text-center text-cream sm:px-12 lg:py-20">
+      <div className="reveal relative overflow-hidden rounded-lg bg-deep px-7 py-12 text-center text-cream sm:px-12 lg:py-20">
         <img src="/img/hero-roses.webp" alt="" className="absolute inset-0 h-full w-full object-cover opacity-30" loading="lazy" />
         <div className="absolute inset-0 bg-deep/60" aria-hidden="true" />
         <div className="relative">
