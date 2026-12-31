@@ -192,7 +192,7 @@ function Home({ go, scrollY }: { go: (p: Page) => void; scrollY: number }) {
         <div className="absolute bottom-5 left-1/2 flex -translate-x-1/2 gap-2" aria-hidden="true"><span className="h-2 w-8 rounded-full bg-goldbg"/><span className="h-2 w-2 rounded-full bg-cream/60"/><span className="h-2 w-2 rounded-full bg-cream/60"/></div>
       </div>
       {/* Category tiles — like Floria category row */}
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:py-14">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-20">
         <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
           {categories.map((c,i)=>(
             <button key={c.name} onClick={()=>go(c.name==='Export Packing'?'Process':'Flowers')} className={`reveal group relative overflow-hidden rounded-[24px] text-left shadow-md ${i===4?'col-span-2 lg:col-span-1':''}`} style={{transitionDelay:`${i*60}ms`}}>
@@ -230,8 +230,8 @@ function Home({ go, scrollY }: { go: (p: Page) => void; scrollY: number }) {
     </section>
 
     {/* INTRO */}
-    <section className="relative overflow-hidden bg-sand py-20 lg:py-28">
-      <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2">
+    <section className="relative overflow-hidden bg-sand py-24 lg:py-36">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-16 px-4 sm:px-6 lg:grid-cols-2">
         <div className="reveal-l">
           <Kicker>Who we are</Kicker>
           <h2 className="font-display mt-4 text-4xl leading-[1.08] text-deep sm:text-6xl">A cold chain that starts <span className="text-goldbright">in the greenhouse.</span></h2>
@@ -271,7 +271,7 @@ function Home({ go, scrollY }: { go: (p: Page) => void; scrollY: number }) {
     </section>
 
     {/* PROCESS */}
-    <section className="relative overflow-hidden py-20 lg:py-28">
+    <section className="relative overflow-hidden py-24 lg:py-36">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="reveal mx-auto max-w-3xl text-center">
           <p className="eyebrow flex items-center justify-center gap-3"><span className="h-px w-10 bg-gold" /> Harvest to airport <span className="h-px w-10 bg-gold" /></p>
@@ -329,7 +329,7 @@ function Home({ go, scrollY }: { go: (p: Page) => void; scrollY: number }) {
     </section>
 
     {/* GALLERY */}
-    <section className="overflow-hidden bg-sand py-16 lg:py-20">
+    <section className="overflow-hidden bg-sand py-20 lg:py-28">
       <div className="reveal mx-auto max-w-7xl px-4 sm:px-6">
         <Kicker>From the Deccan</Kicker>
         <h2 className="font-display mt-3 text-4xl text-deep sm:text-5xl">Colour that <span className="text-goldbright">travels well.</span></h2>
@@ -453,7 +453,7 @@ function PageHero({ kicker, title, sub, img }: { kicker: string; title: string; 
 function Flowers() {
   return (<main>
     <PageHero kicker="Our flowers" title="Export-grade blooms from Karnataka" sub="Dutch roses, lotus, jasmine and seasonal flowers — harvested fresh and packed cold for air shipment. Prices and availability on enquiry." img="/img/lotus-bud.webp" />
-    <section className="relative overflow-hidden py-16 lg:py-24">
+    <section className="relative overflow-hidden py-20 lg:py-32">
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{flowers.map((f, i) => <FlowerCard key={f.name} f={f} i={i} />)}</div>
         <div className="mt-12 grid gap-4 sm:grid-cols-3">
@@ -536,7 +536,7 @@ function Contact() {
   const input = 'min-h-12 w-full rounded-2xl border hairline bg-cream px-4 font-semibold text-deep outline-none transition focus:border-gold'
   return (<main>
     <PageHero kicker="Contact" title="Talk to Deccan Flora Exports" sub="Call or WhatsApp us for export enquiries. Open 9 AM – 7 PM, Saturday and Sunday available." img="/img/jasmine.webp" />
-    <section className="relative overflow-hidden py-16 lg:py-24">
+    <section className="relative overflow-hidden py-20 lg:py-32">
       <div className="relative mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] gap-10 px-4 sm:px-6 lg:grid-cols-2">
         <div className="reveal-l min-w-0 space-y-4">
           {[

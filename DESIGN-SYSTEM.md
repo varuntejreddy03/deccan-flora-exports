@@ -8,3 +8,5 @@ Images: licensed Unsplash/Pexels illustrative, visually verified; lotus/jasmine 
 Credit: WebMark only.
 
 Update 2026-12-31: Client asked for floriafresh.com as inspiration. Adapted shop structure only (banner hero, category tiles, regular-supply enquiry cards, trending enquiry chips, product-style flower cards with price-on-enquiry, seasonal banner, trust row). No Floria content/images/prices/cart copied; no invented prices — enquiry via WhatsApp. Proven Marcellus+Manrope cream/deep/gold system kept.
+
+Update 2026-12-31 (white royal try): pure white #ffffff canvas, whisper #f7f8f3 alternate sections, deep emerald #0e2a18 serif headings (Marcellus), antique gold #c9971f/#9a6b12 hairlines/eyebrows refined from logo orange #fcb040, gold-gradient Enquire buttons, wider section spacing. Client data + WebMark credit unchanged. Live for Varun verdict; previous simplified-palette version restorable from commit ee24e93.
