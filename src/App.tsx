@@ -110,16 +110,16 @@ export default function App() {
             ))}
           </nav>
           <div className="flex shrink-0 items-center justify-end gap-2 justify-self-end">
-            <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-gold btn-sm hidden whitespace-nowrap md:inline-flex"><MessageCircle size={17} /> Export enquiry</a>
-            <a href={`tel:+91${PHONE}`} aria-label="Call Deccan Flora Exports" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border hairline bg-white text-deep md:hidden"><Phone size={19} /></a>
-            <button onClick={() => setMenu(!menu)} aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} aria-controls="mobile-menu" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-leaf text-white transition hover:bg-[#145c26] lg:hidden">{menu ? <X size={22} /> : <Menu size={22} />}</button>
+            <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-accent btn-sm hidden whitespace-nowrap md:inline-flex"><MessageCircle size={17} /> Export Enquiry</a>
+            <a href={`tel:+91${PHONE}`} aria-label="Call Deccan Flora Exports" className="icon-btn md:hidden"><Phone size={19} /></a>
+            <button onClick={() => setMenu(!menu)} aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} aria-controls="mobile-menu" className="icon-btn icon-btn-solid lg:hidden">{menu ? <X size={22} /> : <Menu size={22} />}</button>
           </div>
         </div>
         {menu && (
           <nav id="mobile-menu" className="menu-in absolute inset-x-0 top-full max-h-[calc(100dvh-64px)] overflow-y-auto border-b hairline bg-white px-4 pb-4 pt-2 shadow-xl sm:px-6 lg:hidden" aria-label="Mobile">
             <div className="mx-auto max-w-7xl">
               {pages.map(p => <button key={p} onClick={() => go(p)} aria-current={page === p ? 'page' : undefined} className={`flex min-h-12 w-full items-center justify-between rounded-xl px-4 text-left text-base font-bold transition ${page === p ? 'bg-[#eef6ee] text-leaf' : 'text-[#222] hover:bg-[#f7faf5]'}`}>{p}{page === p && <span className="h-2 w-2 rounded-full bg-leafbright" />}</button>)}
-              <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-gold mt-3 w-full"><MessageCircle size={18} /> WhatsApp enquiry</a>
+              <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-accent mt-3 w-full !px-3 sm:!px-6"><MessageCircle size={18} /> WhatsApp Enquiry</a>
               <a href={`tel:+91${PHONE}`} className="btn btn-line mt-2 w-full md:hidden"><Phone size={18} /> Call +91 {PHONE}</a>
             </div>
           </nav>
@@ -139,7 +139,7 @@ export default function App() {
           <div>
             <div className="inline-block rounded-2xl bg-white px-3 py-2"><img src="/img/logo.png" alt="DFX — Deccan Flora Exports" className="h-12 w-auto" /></div>
             <p className="mt-5 max-w-sm leading-relaxed text-cream/75">Bengaluru-based exporter of fresh cut flowers from the Deccan region of Karnataka — harvested fresh, graded, pre-cooled and packed for air shipment.</p>
-            <a href="https://www.instagram.com/deccanfloraexports" target="_blank" rel="noreferrer" className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full border border-gold/60 px-5 font-bold text-goldbg transition hover:bg-goldbg hover:text-deep"><Instagram size={17} /> @deccanfloraexports</a>
+            <a href="https://www.instagram.com/deccanfloraexports" target="_blank" rel="noreferrer" className="btn btn-ghost-dark btn-sm mt-5"><Instagram size={17} /> @deccanfloraexports</a>
           </div>
           <div>
             <h3 className="font-display text-2xl text-goldbg">Explore</h3>
@@ -163,9 +163,9 @@ export default function App() {
         </div>
       </footer>
 
-      {scrollY > 600 && <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Back to top" className="menu-in fixed bottom-4 left-4 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-deep text-goldbg shadow-2xl transition hover:-translate-y-1 sm:bottom-5 sm:left-5"><ChevronUp size={24} /></button>}
+      {scrollY > 600 && <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Back to top" className="menu-in fixed bottom-4 left-4 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-deep text-goldbg shadow-[0_16px_32px_-12px_rgba(23,53,31,.8)] ring-2 ring-white transition hover:-translate-y-1 sm:bottom-5 sm:left-5"><ChevronUp size={24} /></button>}
       <a href={ENQUIRY} target="_blank" rel="noreferrer" aria-label="WhatsApp enquiry"
-        className="floaty fixed bottom-4 right-4 z-50 flex h-14 w-14 sm:bottom-5 sm:right-5 items-center justify-center rounded-full bg-leaf text-white shadow-2xl transition hover:scale-110">
+        className="fixed bottom-4 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-b from-[#27a844] to-[#1e7a34] text-white shadow-[0_18px_36px_-12px_rgba(30,122,52,.85)] ring-2 ring-white transition hover:-translate-y-1 hover:scale-105 active:scale-95 sm:bottom-5 sm:right-5">
         <MessageCircle size={27} />
       </a>
     </div>
@@ -177,16 +177,16 @@ function Home({ go }: { go: (p: Page) => void; scrollY: number }) {
     {/* Banner like reference shop: full-width image banner, simple text */}
     <section>
       <div className="relative">
-        <img src="/img/hero-roses.webp" alt="Fresh Dutch roses" className="h-[340px] w-full object-cover sm:h-[420px] lg:h-[480px]" />
+        <img src="/img/hero-roses.webp" alt="Fresh Dutch roses" className="h-[480px] w-full object-cover min-[480px]:h-[400px] sm:h-[420px] lg:h-[480px]" />
         <div className="absolute inset-0 bg-black/35" />
         <div className="absolute inset-0 mx-auto flex max-w-7xl items-center px-4 sm:px-6">
           <div className="max-w-xl text-white">
             <p className="text-sm font-bold uppercase tracking-wide text-[#ffd98a]">Deccan Flora Exports · Bengaluru</p>
             <h1 className="mt-2 text-4xl font-extrabold leading-tight sm:text-5xl">Fresh Cut Flowers for Export</h1>
             <p className="mt-3 text-base sm:text-lg">Dutch roses, lotus, jasmine and seasonal blooms — packed cold for air shipment to Gulf, Singapore and Malaysia.</p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <button onClick={()=>go('Flowers')} className="btn btn-gold btn-lg flex-1 sm:flex-none">Shop Flowers</button>
-              <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-white btn-lg flex-1 sm:flex-none">Export Enquiry</a>
+            <div className="mt-7 flex flex-col gap-3 min-[480px]:flex-row min-[480px]:flex-wrap">
+              <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-accent btn-lg w-full min-[480px]:w-auto"><MessageCircle size={19} /> Export Enquiry <ArrowRight size={18} className="btn-arrow" /></a>
+              <button onClick={()=>go('Flowers')} className="btn btn-white btn-lg w-full min-[480px]:w-auto">Shop Flowers <ArrowRight size={18} className="btn-arrow" /></button>
             </div>
           </div>
         </div>
@@ -199,7 +199,7 @@ function Home({ go }: { go: (p: Page) => void; scrollY: number }) {
             <button key={c.name} onClick={()=>go(c.name==='Export Packing'?'Process':'Flowers')} className="group text-center">
               <span className="block overflow-hidden rounded-lg"><img src={c.img} alt={c.name} loading="lazy" className="aspect-[4/3] w-full object-cover transition group-hover:scale-105"/></span>
               <span className="mt-3 block text-base font-bold text-[#222]">{c.name}</span>
-              <span className="shop-pill">Shop Now</span>
+              <span className="shop-pill">Shop Now <ArrowRight size={15} /></span>
             </button>
           ))}
         </div>
@@ -211,7 +211,7 @@ function Home({ go }: { go: (p: Page) => void; scrollY: number }) {
     <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
       <div className="flex items-center justify-between gap-4">
         <h2 className="text-2xl font-extrabold text-[#222] sm:text-3xl">Fresh Flowers</h2>
-        <button onClick={()=>go('Flowers')} className="btn btn-line btn-sm shrink-0">View All</button>
+        <button onClick={()=>go('Flowers')} className="btn btn-line btn-sm shrink-0">View All <ArrowRight size={16} className="btn-arrow" /></button>
       </div>
       <div className="mt-5 grid grid-cols-2 gap-4 lg:grid-cols-4">
         {flowers.map((f,i)=><FlowerCard key={f.name} f={f} i={i} />)}
@@ -227,7 +227,7 @@ function Home({ go }: { go: (p: Page) => void; scrollY: number }) {
           <h2 className="mt-1 text-2xl font-extrabold text-[#222]">Led by Sirisha Sirisubramanyam</h2>
           <p className="mt-2 text-[#555]">Bengaluru exporter of Dutch roses, lotus, jasmine and seasonal blooms, packed cold for Gulf, Singapore, Malaysia and international markets.</p>
         </div>
-        <button onClick={()=>go('About')} className="btn btn-gold w-full lg:w-auto">Know More</button>
+        <button onClick={()=>go('About')} className="btn btn-primary w-full lg:w-auto">Know More <ArrowRight size={18} className="btn-arrow" /></button>
       </div>
     </section>
 
@@ -260,7 +260,7 @@ function About({ go }: { go: (p: Page) => void }) {
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
       <h2 className="text-2xl font-extrabold text-[#222] sm:text-3xl">Regular Supply Enquiry</h2>
       <div className="mt-5 grid gap-4 md:grid-cols-3">
-        {supplyPlans.map(p=>(<article key={p.name} className="rounded-lg border hairline bg-white p-5"><p className="text-xs font-bold uppercase tracking-wide text-[#777]">Export Supply</p><h3 className="mt-1 text-lg font-extrabold text-[#222]">{p.name}</h3><p className="mt-2 text-[15px] text-[#555]">{p.note}</p><p className="mt-3 font-extrabold text-leaf">Price on enquiry</p><a href={WA(`Hello Deccan Flora Exports, I want a ${p.name.toLowerCase()}. Flower: ___, Quantity: ___, Destination market: ___`)} target="_blank" rel="noreferrer" className="btn btn-gold mt-4 w-full">Enquire Now</a></article>))}
+        {supplyPlans.map(p=>(<article key={p.name} className="rounded-lg border hairline bg-white p-5"><p className="text-xs font-bold uppercase tracking-wide text-[#777]">Export Supply</p><h3 className="mt-1 text-lg font-extrabold text-[#222]">{p.name}</h3><p className="mt-2 text-[15px] text-[#555]">{p.note}</p><p className="mt-3 font-extrabold text-leaf">Price on enquiry</p><a href={WA(`Hello Deccan Flora Exports, I want a ${p.name.toLowerCase()}. Flower: ___, Quantity: ___, Destination market: ___`)} target="_blank" rel="noreferrer" className="btn btn-accent mt-4 w-full !px-4 sm:!px-6"><MessageCircle size={18} /> Enquire Now <ArrowRight size={17} className="btn-arrow" /></a></article>))}
       </div>
       <h2 className="mt-12 text-2xl font-extrabold text-[#222] sm:text-3xl">Flower Gallery</h2>
       <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
@@ -272,7 +272,7 @@ function About({ go }: { go: (p: Page) => void }) {
       <div className="mt-5 divide-y divide-[#e5e5e5] border-y hairline">
         {faqs.map(f=>(<details key={f.q} className="py-4"><summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-bold text-[#222]">{f.q}<span className="text-leaf">+</span></summary><p className="mt-2 text-[#555]">{f.a}</p></details>))}
       </div>
-      <button onClick={()=>go('Contact')} className="btn btn-gold btn-lg mt-8 w-full sm:w-auto">Contact Us</button>
+      <button onClick={()=>go('Contact')} className="btn btn-primary btn-lg mt-8 w-full sm:w-auto">Contact Us <ArrowRight size={18} className="btn-arrow" /></button>
     </section>
     <CtaBand />
   </main>)
@@ -297,7 +297,7 @@ function Founder() {
               <span key={t} className="rounded-full border border-[#b9d2ba] bg-white px-4 py-2 text-sm font-bold text-[#145c26]">{t}</span>
             ))}
           </div>
-          <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-gold mt-7 w-full sm:w-auto"><MessageCircle size={18} /> Talk to Us on WhatsApp</a>
+          <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-accent mt-7 w-full sm:w-auto"><MessageCircle size={18} /> Talk to Us on WhatsApp <ArrowRight size={17} className="btn-arrow" /></a>
         </div>
       </div>
     </section>
@@ -329,7 +329,7 @@ function FlowerCard({ f }: { f: typeof flowers[number]; i: number; dark?: boolea
         <h3 className="mt-1 text-base font-extrabold leading-snug text-[#222] sm:text-lg">{f.name}</h3>
         <p className="mt-1 hidden text-sm text-[#666] sm:block">{f.note}</p>
         <p className="mt-2 font-extrabold text-leaf">Price on enquiry</p>
-        <a href={WA(`Hello Deccan Flora Exports, I want to enquire about ${f.name} for export. Quantity: ___, Destination market: ___`)} target="_blank" rel="noreferrer" className="btn btn-gold mt-3 w-full">Enquire Now</a>
+        <a href={WA(`Hello Deccan Flora Exports, I want to enquire about ${f.name} for export. Quantity: ___, Destination market: ___`)} target="_blank" rel="noreferrer" className="btn btn-accent mt-3 w-full !px-2 !text-[14px] sm:!px-6 sm:!text-[15.5px]"><MessageCircle size={18} className="hidden sm:block" /> Enquire Now <ArrowRight size={17} className="btn-arrow hidden sm:block" /></a>
       </div>
     </article>
   )
@@ -377,7 +377,7 @@ function Flowers() {
             <h2 className="font-display text-3xl sm:text-4xl">Buying for a market or an event?</h2>
             <p className="mt-3 text-lg text-cream/75">Tell us the flower, quantity and destination. We will reply with current availability and export packing details.</p>
           </div>
-          <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-gold w-full"><MessageCircle size={19} /> WhatsApp +91 {PHONE}</a>
+          <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-accent w-full"><MessageCircle size={19} /> WhatsApp +91 {PHONE}</a>
         </div>
       </div>
     </section>
@@ -428,7 +428,7 @@ function ExportPage() {
               <li key={t} className="flex items-center gap-3 rounded-2xl border hairline bg-milk px-5 py-4 text-lg font-semibold text-deep"><Flower2 className="shrink-0 text-goldbright" size={21} />{t}</li>
             ))}
           </ul>
-          <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-gold mt-8 w-full sm:w-auto"><MessageCircle size={19} /> Start on WhatsApp</a>
+          <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-accent mt-8 w-full sm:w-auto"><MessageCircle size={19} /> Start on WhatsApp</a>
         </div>
         <div className="reveal-r img-zoom overflow-hidden rounded-lg">
           <img src="/img/rose-handling.webp" alt="Fresh roses being bundled for export" className="h-full min-h-[26rem] w-full object-cover" loading="lazy" />
@@ -473,7 +473,7 @@ function Contact() {
             <input aria-label="Quantity" placeholder="Quantity (e.g. 500 stems)" value={form.qty} onChange={e => setForm({ ...form, qty: e.target.value })} className={input} />
             <input aria-label="Destination market" placeholder="Destination market (e.g. Dubai, Singapore)" value={form.market} onChange={e => setForm({ ...form, market: e.target.value })} className={input} />
           </div>
-          <button onClick={send} className="btn btn-gold mt-7 w-full"><MessageCircle size={19} /> Send on WhatsApp</button>
+          <button onClick={send} className="btn btn-accent mt-7 w-full"><MessageCircle size={19} /> Send on WhatsApp</button>
         </div>
       </div>
     </section>
@@ -490,7 +490,7 @@ function CtaBand() {
           <p className="eyebrow !text-goldbg">Gulf · Singapore · Malaysia · International</p>
           <h2 className="font-display mx-auto mt-4 max-w-2xl text-4xl sm:text-6xl">Need fresh flowers for <span className="text-goldbg">your market?</span></h2>
           <p className="mx-auto mt-5 max-w-xl text-lg text-cream/80">Send the flower, quantity and destination on WhatsApp. We reply during business hours, 9 AM – 7 PM.</p>
-          <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-gold mt-9 w-full sm:w-auto"><MessageCircle size={19} /> WhatsApp +91 {PHONE}</a>
+          <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-accent mt-9 w-full sm:w-auto"><MessageCircle size={19} /> WhatsApp +91 {PHONE}</a>
         </div>
       </div>
     </section>

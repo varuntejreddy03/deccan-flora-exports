@@ -24,23 +24,40 @@ img{max-width:100%}
 .font-display{font-family:var(--font-display);font-weight:650;letter-spacing:-.022em}
 .eyebrow{font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#1e7a34}
 .hairline{border-color:#e5e5e5}
-.btn{display:inline-flex;max-width:100%;white-space:nowrap;min-height:52px;align-items:center;justify-content:center;gap:.55rem;border-radius:999px;padding:.8rem 1.75rem;font-family:var(--font-display);font-size:15.5px;font-weight:600;letter-spacing:.01em;line-height:1;text-align:center;cursor:pointer;transition:transform .2s ease,background .2s ease,color .2s ease,box-shadow .2s ease,border-color .2s ease}
+/* Premium button system (31 Dec): amber = enquiry/conversion, deep emerald = shop/primary,
+   white/outline = secondary. One shape, one type style, clear hierarchy on every page. */
+.btn{position:relative;display:inline-flex;max-width:100%;white-space:nowrap;min-height:54px;align-items:center;justify-content:center;gap:.6rem;border-radius:999px;padding:.85rem 1.85rem;font-family:var(--font-display);font-size:15.5px;font-weight:600;letter-spacing:.015em;line-height:1;text-align:center;cursor:pointer;border:1px solid transparent;-webkit-tap-highlight-color:transparent;transition:transform .25s cubic-bezier(.22,1,.36,1),background .25s ease,color .25s ease,box-shadow .25s ease,border-color .25s ease}
 .btn svg{flex-shrink:0}
+.btn .btn-arrow{transition:transform .25s cubic-bezier(.22,1,.36,1)}
 .btn:hover{transform:translateY(-2px)}
-.btn:active{transform:translateY(0) scale(.98)}
-.btn:focus-visible{outline:3px solid rgba(57,181,74,.45);outline-offset:3px}
-.btn-lg{min-height:56px;padding:.95rem 2.1rem;font-size:16.5px}
-.btn-sm{min-height:44px;padding:.6rem 1.25rem;font-size:14px}
-.btn-gold{background:#1e7a34;color:#ffffff;border:1.5px solid #1e7a34;box-shadow:0 10px 22px -12px rgba(30,122,52,.65)}
-.btn-gold:hover{background:#145c26;border-color:#145c26;color:#ffffff;box-shadow:0 14px 26px -12px rgba(20,92,38,.7)}
-.btn-white{background:#ffffff;color:#17351f;border:1.5px solid #ffffff;box-shadow:0 10px 22px -14px rgba(0,0,0,.5)}
-.btn-white:hover{background:#f1f5ef;border-color:#f1f5ef;color:#145c26}
-.btn-ink{background:#17351f;color:#ffffff;border:1.5px solid #17351f}
-.btn-ink:hover{background:#1e7a34;border-color:#1e7a34}
-.btn-line{border:1.5px solid #b9d2ba;color:#145c26;background:#ffffff}
-.btn-line:hover{background:#1e7a34;border-color:#1e7a34;color:#ffffff;box-shadow:0 10px 22px -14px rgba(30,122,52,.65)}
-.shop-pill{display:inline-flex;margin-top:.55rem;min-height:36px;align-items:center;border-radius:999px;border:1.5px solid #b9d2ba;padding:.4rem 1rem;font-family:var(--font-display);font-size:12.5px;font-weight:650;letter-spacing:.09em;text-transform:uppercase;color:#145c26;transition:all .2s ease}
-.group:hover .shop-pill{background:#1e7a34;border-color:#1e7a34;color:#ffffff}
+.btn:hover .btn-arrow{transform:translateX(3px)}
+.btn:active{transform:translateY(0) scale(.98);transition-duration:.08s}
+.btn:focus-visible{outline:none;box-shadow:0 0 0 3px #ffffff,0 0 0 6px rgba(30,122,52,.65)}
+.btn-lg{min-height:58px;padding:1rem 2.25rem;font-size:16.5px}
+.btn-sm{min-height:46px;padding:.65rem 1.4rem;font-size:14px}
+.btn-primary,.btn-gold{background:linear-gradient(180deg,#20793a,#145c26);color:#ffffff;border-color:#145c26;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 14px 28px -14px rgba(20,92,38,.75)}
+.btn-primary:hover,.btn-gold:hover{background:linear-gradient(180deg,#278a44,#17652c);color:#ffffff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 18px 34px -14px rgba(20,92,38,.8)}
+.btn-accent{background:linear-gradient(180deg,#ffc95e,#f7a91c);color:#17351f;border-color:#e79a12;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 14px 28px -14px rgba(231,154,18,.85)}
+.btn-accent:hover{background:linear-gradient(180deg,#ffd27a,#f9b233);color:#17351f;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 18px 34px -14px rgba(231,154,18,.9)}
+.btn-accent:focus-visible{box-shadow:0 0 0 3px #ffffff,0 0 0 6px rgba(247,169,28,.75)}
+.btn-white{background:rgba(255,255,255,.96);color:#17351f;border-color:rgba(255,255,255,.9);box-shadow:inset 0 1px 0 #ffffff,0 14px 28px -16px rgba(0,0,0,.55);backdrop-filter:blur(8px)}
+.btn-white:hover{background:#ffffff;color:#145c26;box-shadow:0 18px 34px -16px rgba(0,0,0,.55)}
+.btn-ink{background:#17351f;color:#ffffff;border-color:#17351f;box-shadow:0 14px 28px -16px rgba(23,53,31,.8)}
+.btn-ink:hover{background:#1e7a34;border-color:#1e7a34;color:#ffffff}
+.btn-line{background:#ffffff;border-color:#c8dcc9;color:#145c26;box-shadow:0 8px 20px -16px rgba(23,53,31,.5)}
+.btn-line:hover{background:#17351f;border-color:#17351f;color:#ffffff;box-shadow:0 14px 28px -16px rgba(23,53,31,.75)}
+.btn-ghost-dark{background:transparent;border-color:rgba(252,176,64,.55);color:#fcb040}
+.btn-ghost-dark:hover{background:#fcb040;border-color:#fcb040;color:#17351f}
+.icon-btn{display:inline-flex;height:46px;width:46px;flex-shrink:0;align-items:center;justify-content:center;border-radius:999px;border:1px solid #dfe8df;background:#ffffff;color:#17351f;box-shadow:0 8px 20px -14px rgba(23,53,31,.55);cursor:pointer;transition:transform .25s cubic-bezier(.22,1,.36,1),background .25s ease,color .25s ease,box-shadow .25s ease}
+.icon-btn:hover{transform:translateY(-2px);background:#17351f;color:#ffffff}
+.icon-btn:active{transform:scale(.96)}
+.icon-btn:focus-visible{outline:none;box-shadow:0 0 0 3px #ffffff,0 0 0 6px rgba(30,122,52,.65)}
+.icon-btn-solid{background:linear-gradient(180deg,#20793a,#145c26);border-color:#145c26;color:#ffffff}
+.shop-pill{display:inline-flex;margin-top:.7rem;min-height:44px;min-width:128px;align-items:center;justify-content:center;gap:.45rem;border-radius:999px;border:1.5px solid #c8dcc9;background:#ffffff;padding:.55rem .9rem;font-family:var(--font-display);font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;color:#145c26;box-shadow:0 8px 20px -16px rgba(23,53,31,.55);transition:all .25s cubic-bezier(.22,1,.36,1)}
+.shop-pill svg{transition:transform .25s cubic-bezier(.22,1,.36,1)}
+.group:hover .shop-pill,.group:focus-visible .shop-pill{background:#17351f;border-color:#17351f;color:#ffffff;transform:translateY(-2px);box-shadow:0 14px 26px -16px rgba(23,53,31,.8)}
+.group:hover .shop-pill svg{transform:translateX(3px)}
+@media (prefers-reduced-motion:reduce){.btn,.icon-btn,.shop-pill{transition:none}.btn:hover,.icon-btn:hover,.group:hover .shop-pill{transform:none}}
 .nav-link{position:relative;font-family:var(--font-display);letter-spacing:.005em}
 .nav-link::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;width:100%;background:#39b54a;transform:scaleX(0);transform-origin:100% 50%;transition:transform .45s cubic-bezier(.22,1,.36,1)}
 .nav-link:hover::after,.nav-link.active::after{transform:scaleX(1);transform-origin:0 50%}
