@@ -221,10 +221,10 @@ function Home({ go }: { go: (p: Page) => void; scrollY: number }) {
     {/* Short about teaser — details on About page */}
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
       <div className="grid items-center gap-6 rounded-lg bg-[#f7faf5] p-6 sm:p-8 lg:grid-cols-[220px_1fr_auto]">
-        <img src="/img/founder-sirisha.webp" alt="Sirisha Sirisubramanyam" loading="lazy" className="mx-auto aspect-[4/5] w-44 rounded-lg object-cover object-top lg:mx-0"/>
+        <img src="/img/founder-sireesha.webp" alt="Siri Subramanyam" loading="lazy" className="mx-auto aspect-[4/5] w-44 rounded-lg object-cover object-top lg:mx-0"/>
         <div className="text-center lg:text-left">
           <p className="text-sm font-extrabold uppercase tracking-wide text-leaf">About Us</p>
-          <h2 className="mt-1 text-2xl font-extrabold text-[#222]">Led by Sirisha Sirisubramanyam</h2>
+          <h2 className="mt-1 text-2xl font-extrabold text-[#222]">Led by Siri Subramanyam</h2>
           <p className="mt-2 text-[#555]">Bengaluru exporter of Dutch roses, lotus, jasmine and seasonal blooms, packed cold for Gulf, Singapore, Malaysia and international markets.</p>
         </div>
         <button onClick={()=>go('About')} className="btn btn-primary w-full lg:w-auto">Know More <ArrowRight size={18} className="btn-arrow" /></button>
@@ -284,14 +284,14 @@ function Founder() {
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6" aria-labelledby="founder-heading">
       <div className="grid items-center gap-8 overflow-hidden rounded-xl border hairline bg-[#f7faf5] p-5 sm:p-8 lg:grid-cols-[380px_1fr] lg:gap-12 lg:p-10">
         <div className="mx-auto w-full max-w-[360px] overflow-hidden rounded-xl lg:mx-0">
-          <img src="/img/founder-sirisha.webp" alt="Sirisha Sirisubramanyam, Founder of Deccan Flora Exports" loading="lazy" className="aspect-[4/5] w-full object-cover object-top" />
+          <img src="/img/founder-sireesha.webp" alt="Siri Subramanyam, Founder of Deccan Flora Exports" loading="lazy" className="aspect-[4/5] w-full object-cover object-top" />
         </div>
         <div className="min-w-0">
           <p className="text-sm font-extrabold uppercase tracking-wide text-leaf">Meet the Founder</p>
-          <h2 id="founder-heading" className="mt-2 text-3xl font-extrabold text-[#222] sm:text-4xl">Sirisha Sirisubramanyam</h2>
+          <h2 id="founder-heading" className="mt-2 text-3xl font-extrabold text-[#222] sm:text-4xl">Siri Subramanyam</h2>
           <p className="mt-1 font-bold text-[#555]">Founder, Deccan Flora Exports</p>
           <p className="mt-5 max-w-3xl text-[16px] leading-relaxed text-[#444] sm:text-lg">
-            A visionary leader driven by a deep passion for the floral industry, Sirisha combines extensive experience in international exports and strategic marketing with an unwavering dedication to quality. Her specialized expertise in end-to-end cold chain logistics ensures peak product freshness from farm to destination. By fostering transparent, long-term partnerships with global buyers, she consistently drives sustainable scaling and market expansion.
+            A visionary leader driven by a deep passion for the floral industry, Sireesha combines extensive experience in international exports and strategic marketing with an unwavering dedication to quality. Her specialized expertise in end-to-end cold chain logistics ensures peak product freshness from farm to destination. By fostering transparent, long-term partnerships with global buyers, she consistently drives sustainable scaling and market expansion.
           </p>
           <div className="mt-6 flex flex-wrap gap-2">
             {['International exports', 'Cold-chain logistics', 'Global buyer partnerships'].map(t => (
