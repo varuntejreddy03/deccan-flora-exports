@@ -58,8 +58,10 @@ img{max-width:100%}
 .group:hover .shop-pill,.group:focus-visible .shop-pill{background:#17351f;border-color:#17351f;color:#ffffff;transform:translateY(-2px);box-shadow:0 14px 26px -16px rgba(23,53,31,.8)}
 .group:hover .shop-pill svg{transform:translateX(3px)}
 @media (prefers-reduced-motion:reduce){.btn,.icon-btn,.shop-pill{transition:none}.btn:hover,.icon-btn:hover,.group:hover .shop-pill{transform:none}}
-.nav-link{position:relative;font-family:var(--font-display);letter-spacing:.005em}
-.nav-link::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;width:100%;background:#39b54a;transform:scaleX(0);transform-origin:100% 50%;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.nav-link{position:relative;font-family:var(--font-display)}
+.nav-link::after{content:"";position:absolute;left:10px;right:10px;bottom:7px;height:2px;border-radius:999px;background:#39b54a;transform:scaleX(0);transform-origin:100% 50%;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+/* Compact navbar CTA: same amber enquiry button system, sized to the 64px header */
+.nav-cta{min-height:42px;padding:.55rem 1.25rem;font-size:13.5px;gap:.45rem}
 .nav-link:hover::after,.nav-link.active::after{transform:scaleX(1);transform-origin:0 50%}
 .ghost-num{-webkit-text-stroke:1.5px rgba(57,181,74,.45);color:transparent}
 .card-lift{transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s,border-color .5s}

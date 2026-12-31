@@ -93,30 +93,30 @@ export default function App() {
     <div className="min-h-screen">
       {/* announcement strip */}
       <div className="bg-leaf text-white">
-        <div className="mx-auto flex min-h-9 max-w-7xl items-center justify-between gap-3 px-4 py-1.5 text-[11.5px] font-semibold sm:px-6 sm:text-[12.5px]">
+        <div className="mx-auto flex min-h-8 max-w-7xl items-center justify-between gap-3 px-4 py-1 text-[11px] font-semibold tracking-wide sm:px-6 sm:text-[12px]">
           <span className="flex min-w-0 items-center gap-2"><MapPin size={13} className="shrink-0 text-goldbg" /> <span className="truncate">Kundalahalli Gate, Bengaluru</span></span>
           <span className="hidden items-center gap-2 whitespace-nowrap lg:flex"><Clock size={13} className="text-goldbg" /> Open 9 AM – 7 PM · Sat &amp; Sun available</span>
           <a href={`tel:+91${PHONE}`} className="flex shrink-0 items-center gap-1.5 whitespace-nowrap font-bold text-goldbg"><Phone size={13} /> +91 {PHONE}</a>
         </div>
       </div>
       <header className={`sticky top-0 z-50 border-b hairline bg-white/95 backdrop-blur-md transition-shadow duration-300 ${scrollY > 8 ? 'shadow-[0_8px_30px_-18px_rgba(23,53,31,.45)]' : ''}`}>
-        <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:min-h-[72px] sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-6">
-          <button onClick={() => go('Home')} aria-label="Deccan Flora Exports home" className="flex min-h-11 min-w-0 shrink items-center justify-self-start py-2">
-            <img src="/img/logo.png" alt="DFX — Deccan Flora Exports" className="h-9 w-auto max-w-[150px] object-contain min-[400px]:max-w-[180px] sm:h-11 sm:max-w-[210px]" />
+        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:h-16 sm:px-6 lg:grid lg:grid-cols-[auto_1fr_auto] lg:gap-8">
+          <button onClick={() => go('Home')} aria-label="Deccan Flora Exports home" className="flex min-h-11 min-w-0 shrink items-center justify-self-start">
+            <img src="/img/logo.png" alt="DFX — Deccan Flora Exports" className="h-7 w-auto max-w-[118px] object-contain min-[400px]:h-8 min-[400px]:max-w-[132px] lg:h-9 lg:max-w-[148px]" />
           </button>
-          <nav className="hidden items-center justify-center gap-1 lg:flex xl:gap-2" aria-label="Main">
+          <nav className="hidden items-center justify-center gap-0.5 lg:flex xl:gap-1.5" aria-label="Main">
             {pages.map(p => (
-              <button key={p} onClick={() => go(p)} aria-current={page === p ? 'page' : undefined} className={`nav-link flex min-h-11 items-center whitespace-nowrap rounded-full px-3 text-[15px] font-bold transition xl:px-4 ${page === p ? 'active text-leaf' : 'text-[#222] hover:text-leaf'}`}>{p}</button>
+              <button key={p} onClick={() => go(p)} aria-current={page === p ? 'page' : undefined} className={`nav-link flex min-h-11 items-center whitespace-nowrap px-2.5 text-[14px] font-semibold tracking-[.01em] transition-colors xl:px-3.5 xl:text-[14.5px] ${page === p ? 'active text-leaf' : 'text-[#3c463e] hover:text-leaf'}`}>{p}</button>
             ))}
           </nav>
           <div className="flex shrink-0 items-center justify-end gap-2 justify-self-end">
-            <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-accent btn-sm hidden whitespace-nowrap md:inline-flex"><MessageCircle size={17} /> Export Enquiry</a>
+            <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-accent nav-cta hidden whitespace-nowrap md:inline-flex"><MessageCircle size={16} /> Export Enquiry</a>
             <a href={`tel:+91${PHONE}`} aria-label="Call Deccan Flora Exports" className="icon-btn md:hidden"><Phone size={19} /></a>
             <button onClick={() => setMenu(!menu)} aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} aria-controls="mobile-menu" className="icon-btn icon-btn-solid lg:hidden">{menu ? <X size={22} /> : <Menu size={22} />}</button>
           </div>
         </div>
         {menu && (
-          <nav id="mobile-menu" className="menu-in absolute inset-x-0 top-full max-h-[calc(100dvh-64px)] overflow-y-auto border-b hairline bg-white px-4 pb-4 pt-2 shadow-xl sm:px-6 lg:hidden" aria-label="Mobile">
+          <nav id="mobile-menu" className="menu-in absolute inset-x-0 top-full max-h-[calc(100dvh-56px)] sm:max-h-[calc(100dvh-64px)] overflow-y-auto border-b hairline bg-white px-4 pb-4 pt-2 shadow-xl sm:px-6 lg:hidden" aria-label="Mobile">
             <div className="mx-auto max-w-7xl">
               {pages.map(p => <button key={p} onClick={() => go(p)} aria-current={page === p ? 'page' : undefined} className={`flex min-h-12 w-full items-center justify-between rounded-xl px-4 text-left text-base font-bold transition ${page === p ? 'bg-[#eef6ee] text-leaf' : 'text-[#222] hover:bg-[#f7faf5]'}`}>{p}{page === p && <span className="h-2 w-2 rounded-full bg-leafbright" />}</button>)}
               <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-accent mt-3 w-full !px-3 sm:!px-6"><MessageCircle size={18} /> WhatsApp Enquiry</a>
