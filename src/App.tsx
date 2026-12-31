@@ -109,7 +109,7 @@ export default function App() {
               ))}
             </nav>
             <div className="flex items-center gap-2">
-              <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-gold hidden min-h-11 px-5 md:inline-flex"><MessageCircle size={17} /> Export enquiry</a>
+              <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-gold btn-sm hidden md:inline-flex"><MessageCircle size={17} /> Export enquiry</a>
               <a href={`tel:+91${PHONE}`} aria-label="Call Deccan Flora Exports" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border hairline bg-white text-deep md:hidden"><Phone size={19} /></a>
               <button onClick={() => setMenu(!menu)} aria-label="Menu" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-leaf text-white lg:hidden">{menu ? <X /> : <Menu />}</button>
             </div>
@@ -180,9 +180,9 @@ function Home({ go }: { go: (p: Page) => void; scrollY: number }) {
             <p className="text-sm font-bold uppercase tracking-wide text-[#ffd98a]">Deccan Flora Exports · Bengaluru</p>
             <h1 className="mt-2 text-4xl font-extrabold leading-tight sm:text-5xl">Fresh Cut Flowers for Export</h1>
             <p className="mt-3 text-base sm:text-lg">Dutch roses, lotus, jasmine and seasonal blooms — packed cold for air shipment to Gulf, Singapore and Malaysia.</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <button onClick={()=>go('Flowers')} className="btn btn-gold">Shop Flowers</button>
-              <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn bg-white text-[#17351f]">Export Enquiry</a>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <button onClick={()=>go('Flowers')} className="btn btn-gold btn-lg flex-1 sm:flex-none">Shop Flowers</button>
+              <a href={ENQUIRY} target="_blank" rel="noreferrer" className="btn btn-white btn-lg flex-1 sm:flex-none">Export Enquiry</a>
             </div>
           </div>
         </div>
@@ -195,7 +195,7 @@ function Home({ go }: { go: (p: Page) => void; scrollY: number }) {
             <button key={c.name} onClick={()=>go(c.name==='Export Packing'?'Process':'Flowers')} className="group text-center">
               <span className="block overflow-hidden rounded-lg"><img src={c.img} alt={c.name} loading="lazy" className="aspect-[4/3] w-full object-cover transition group-hover:scale-105"/></span>
               <span className="mt-3 block text-base font-bold text-[#222]">{c.name}</span>
-              <span className="mt-0.5 block text-xs font-extrabold uppercase tracking-widest text-leaf">Shop Now</span>
+              <span className="shop-pill">Shop Now</span>
             </button>
           ))}
         </div>
@@ -217,7 +217,7 @@ function Home({ go }: { go: (p: Page) => void; scrollY: number }) {
         </div>
         <div className="mt-8 flex flex-wrap items-center gap-2">
           <span className="mr-1 text-lg font-extrabold text-[#222]">Search Trending</span>
-          {trending.map(t=><a key={t} href={WA(`Hello Deccan Flora Exports, I want to enquire about ${t}. Quantity: ___, Destination market: ___`)} target="_blank" rel="noreferrer" className="flex min-h-10 items-center rounded-full bg-[#f1f5ef] px-4 text-sm font-semibold text-[#333] hover:bg-leaf hover:text-white">{t}</a>)}
+          {trending.map(t=><a key={t} href={WA(`Hello Deccan Flora Exports, I want to enquire about ${t}. Quantity: ___, Destination market: ___`)} target="_blank" rel="noreferrer" className="chip">{t}</a>)}
         </div>
       </div>
     </section>
@@ -226,7 +226,7 @@ function Home({ go }: { go: (p: Page) => void; scrollY: number }) {
     <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
       <div className="flex items-center justify-between gap-4">
         <h2 className="text-2xl font-extrabold text-[#222] sm:text-3xl">Fresh Flowers</h2>
-        <button onClick={()=>go('Flowers')} className="min-h-11 text-sm font-extrabold uppercase tracking-wide text-leaf">View All</button>
+        <button onClick={()=>go('Flowers')} className="btn btn-line btn-sm shrink-0">View All</button>
       </div>
       <div className="mt-5 grid grid-cols-2 gap-4 lg:grid-cols-4">
         {flowers.map((f,i)=><FlowerCard key={f.name} f={f} i={i} />)}
@@ -241,7 +241,7 @@ function Home({ go }: { go: (p: Page) => void; scrollY: number }) {
           <p className="text-sm font-extrabold uppercase tracking-wide text-leaf">Seasonal Availability</p>
           <h2 className="mt-2 text-3xl font-extrabold text-[#222]">Fresh Seasonal Blooms</h2>
           <p className="mt-3 text-[#555]">Tell us your market and dates. We will confirm what is in harvest and how it will be packed for air shipment.</p>
-          <a href={WA('Hello Deccan Flora Exports, I want to enquire about seasonal blooms. Quantity: ___, Destination market: ___, Date: ___')} target="_blank" rel="noreferrer" className="btn btn-gold mt-6">Shop Now</a>
+          <a href={WA('Hello Deccan Flora Exports, I want to enquire about seasonal blooms. Quantity: ___, Destination market: ___, Date: ___')} target="_blank" rel="noreferrer" className="btn btn-gold btn-lg mt-6">Shop Now</a>
         </div>
       </div>
     </section>
@@ -250,7 +250,7 @@ function Home({ go }: { go: (p: Page) => void; scrollY: number }) {
     <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
       <div className="flex items-center justify-between gap-4">
         <h2 className="text-2xl font-extrabold text-[#222] sm:text-3xl">Export Packing</h2>
-        <button onClick={()=>go('Process')} className="min-h-11 text-sm font-extrabold uppercase tracking-wide text-leaf">View All</button>
+        <button onClick={()=>go('Process')} className="btn btn-line btn-sm shrink-0">View All</button>
       </div>
       <div className="mt-5 grid grid-cols-2 gap-4 lg:grid-cols-4">
         {steps.slice(0,4).map(s=>(
